@@ -571,8 +571,8 @@ export default function WorkspaceDashboardPage() {
             <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white">
               {data?.company?.name || 'Workspace'} Executive Dashboard
             </h1>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5 shadow-sm shadow-emerald-500/10">
-              <span className={`w-1.5 h-1.5 rounded-full bg-emerald-400 ${isSyncing ? 'animate-ping' : ''}`}></span>
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5 shadow-sm shadow-emerald-500/10">
+              <span className={`w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 ${isSyncing ? 'animate-ping' : ''}`}></span>
               {isSyncing ? 'Syncing...' : 'Real-time Live Sync'}
             </span>
           </div>
@@ -590,25 +590,25 @@ export default function WorkspaceDashboardPage() {
           <button
             onClick={() => fetchDashboardData(true, false)}
             disabled={isLoading || isSyncing}
-            className="p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer flex items-center gap-2 text-xs font-semibold shadow-sm"
+            className="p-2.5 rounded-xl bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer flex items-center gap-2 text-xs font-semibold shadow-sm"
             title="Refresh Live Metrics"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isSyncing || isLoading ? 'animate-spin text-emerald-400' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isSyncing || isLoading ? 'animate-spin text-emerald-500 dark:text-emerald-400' : ''}`} />
             <span className="hidden sm:inline">Refresh</span>
           </button>
         </div>
       </div>
 
       {error && (
-        <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs flex items-center gap-3 shadow-lg">
+        <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-500 dark:text-red-400 text-xs flex items-center gap-3 shadow-lg">
           <AlertCircle className="w-5 h-5 shrink-0" />
           <div className="flex-1">
             <p className="font-semibold">{error}</p>
-            <p className="text-[11px] text-red-300/80 mt-0.5">Please check database connectivity or refresh.</p>
+            <p className="text-[11px] text-red-400/80 mt-0.5">Please check database connectivity or refresh.</p>
           </div>
           <button
             onClick={() => fetchDashboardData(true)}
-            className="px-3 py-1 bg-red-500/20 hover:bg-red-500/30 border border-red-500/40 rounded-lg text-xs font-bold text-red-200 transition-colors"
+            className="px-3 py-1 bg-red-500/20 hover:bg-red-500/30 border border-red-500/40 rounded-lg text-xs font-bold text-red-600 dark:text-red-200 transition-colors"
           >
             Retry
           </button>
@@ -616,7 +616,7 @@ export default function WorkspaceDashboardPage() {
       )}
 
       {/* ELABORATED TASK LIFECYCLE PIPELINE BANNER */}
-      <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#0c0f17] border border-slate-200 dark:border-zinc-800/90 shadow-sm dark:shadow-2xl relative overflow-hidden">
+      <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 shadow-sm dark:shadow-xl relative overflow-hidden">
         {/* Glow accent */}
         <div className="absolute top-0 right-0 w-96 h-32 bg-indigo-500/5 blur-3xl pointer-events-none"></div>
 
@@ -645,27 +645,27 @@ export default function WorkspaceDashboardPage() {
         {/* Lifecycle Phase Step Badges */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {/* Phase 1: Assigned */}
-          <div className="p-3 rounded-xl bg-purple-50/70 dark:bg-[#181224] border border-purple-200 dark:border-purple-500/30 hover:border-purple-400 dark:hover:border-purple-500/50 transition-colors space-y-1">
+          <div className="p-3 rounded-xl bg-purple-50/70 dark:bg-zinc-950 border border-purple-200/80 dark:border-purple-500/20 hover:border-purple-400 dark:hover:border-purple-500/40 transition-colors space-y-1">
             <div className="flex items-center justify-between text-purple-700 dark:text-purple-300 text-[11px] font-bold uppercase tracking-wider">
               <span>1. Assigned</span>
               <span className="w-2 h-2 rounded-full bg-purple-500 dark:bg-purple-400"></span>
             </div>
-            <p className="text-2xl font-black text-zinc-900 dark:text-white">{lifecycle.assigned}</p>
-            <p className="text-[10px] text-zinc-500 dark:text-zinc-400">Ready for pickup</p>
+            <p className="text-2xl font-black text-slate-900 dark:text-white">{lifecycle.assigned}</p>
+            <p className="text-[10px] text-slate-500 dark:text-zinc-400">Ready for pickup</p>
           </div>
 
           {/* Phase 2: In Progress */}
-          <div className="p-3 rounded-xl bg-sky-50/70 dark:bg-[#0f1b26] border border-sky-200 dark:border-sky-500/30 hover:border-sky-400 dark:hover:border-sky-500/50 transition-colors space-y-1">
+          <div className="p-3 rounded-xl bg-sky-50/70 dark:bg-zinc-950 border border-sky-200/80 dark:border-sky-500/20 hover:border-sky-400 dark:hover:border-sky-500/40 transition-colors space-y-1">
             <div className="flex items-center justify-between text-sky-700 dark:text-sky-300 text-[11px] font-bold uppercase tracking-wider">
               <span>2. In Progress</span>
               <span className="w-2 h-2 rounded-full bg-sky-500 dark:bg-sky-400"></span>
             </div>
-            <p className="text-2xl font-black text-zinc-900 dark:text-white">{lifecycle.in_progress}</p>
-            <p className="text-[10px] text-zinc-500 dark:text-zinc-400">Active execution</p>
+            <p className="text-2xl font-black text-slate-900 dark:text-white">{lifecycle.in_progress}</p>
+            <p className="text-[10px] text-slate-500 dark:text-zinc-400">Active execution</p>
           </div>
 
           {/* Phase 3: Under Review */}
-          <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-[#221c0e] border border-amber-200 dark:border-amber-500/30 hover:border-amber-400 dark:hover:border-amber-500/50 transition-colors space-y-1">
+          <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-zinc-950 border border-amber-200/80 dark:border-amber-500/20 hover:border-amber-400 dark:hover:border-amber-500/40 transition-colors space-y-1">
             <div className="flex items-center justify-between text-amber-700 dark:text-amber-300 text-[11px] font-bold uppercase tracking-wider">
               <span>3. In Review</span>
               <span className="w-2 h-2 rounded-full bg-amber-500 dark:bg-amber-400"></span>
@@ -675,27 +675,27 @@ export default function WorkspaceDashboardPage() {
           </div>
 
           {/* Phase 4: Revision Required */}
-          <div className="p-3 rounded-xl bg-orange-50/70 dark:bg-[#24170d] border border-orange-200 dark:border-orange-500/30 hover:border-orange-400 dark:hover:border-orange-500/50 transition-colors space-y-1">
+          <div className="p-3 rounded-xl bg-orange-50/70 dark:bg-zinc-950 border border-orange-200/80 dark:border-orange-500/20 hover:border-orange-400 dark:hover:border-orange-500/40 transition-colors space-y-1">
             <div className="flex items-center justify-between text-orange-700 dark:text-orange-300 text-[11px] font-bold uppercase tracking-wider">
               <span>4. In Revision</span>
               <span className="w-2 h-2 rounded-full bg-orange-500 dark:bg-orange-400"></span>
             </div>
-            <p className="text-2xl font-black text-zinc-900 dark:text-white">{lifecycle.revision_required}</p>
-            <p className="text-[10px] text-zinc-500 dark:text-zinc-400">Feedback returned</p>
+            <p className="text-2xl font-black text-slate-900 dark:text-white">{lifecycle.revision_required}</p>
+            <p className="text-[10px] text-slate-500 dark:text-zinc-400">Feedback returned</p>
           </div>
 
           {/* Phase 5: Approved Deliverable */}
-          <div className="p-3 rounded-xl bg-emerald-50/70 dark:bg-[#0e2219] border border-emerald-200 dark:border-emerald-500/30 hover:border-emerald-400 dark:hover:border-emerald-500/50 transition-colors space-y-1">
+          <div className="p-3 rounded-xl bg-emerald-50/70 dark:bg-zinc-950 border border-emerald-200/80 dark:border-emerald-500/20 hover:border-emerald-400 dark:hover:border-emerald-500/40 transition-colors space-y-1">
             <div className="flex items-center justify-between text-emerald-700 dark:text-emerald-300 text-[11px] font-bold uppercase tracking-wider">
               <span>5. Approved</span>
               <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400"></span>
             </div>
             <p className="text-2xl font-black text-emerald-600 dark:text-emerald-400">{lifecycle.approved}</p>
-            <p className="text-[10px] text-zinc-500 dark:text-zinc-400">Accepted outputs</p>
+            <p className="text-[10px] text-slate-500 dark:text-zinc-400">Accepted outputs</p>
           </div>
 
           {/* Bottleneck Alert: Overdue & Blocked */}
-          <div className="p-3 rounded-xl bg-rose-50/70 dark:bg-[#251015] border border-rose-200 dark:border-rose-500/30 hover:border-rose-400 dark:hover:border-rose-500/50 transition-colors space-y-1">
+          <div className="p-3 rounded-xl bg-rose-50/70 dark:bg-zinc-950 border border-rose-200/80 dark:border-rose-500/20 hover:border-rose-400 dark:hover:border-rose-500/40 transition-colors space-y-1">
             <div className="flex items-center justify-between text-rose-700 dark:text-rose-300 text-[11px] font-bold uppercase tracking-wider">
               <span>Escalation</span>
               <AlertTriangle className="w-3 h-3 text-rose-600 dark:text-rose-400" />
@@ -710,7 +710,7 @@ export default function WorkspaceDashboardPage() {
           <div className="mt-4 pt-3 border-t border-slate-200 dark:border-zinc-800/80 space-y-1.5">
             <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-zinc-400">
               <span>Pipeline Stage Distribution ({lifecycle.total} Total Tasks)</span>
-              <span className="font-mono text-slate-400 dark:text-zinc-500">
+              <span className="font-mono text-slate-500 dark:text-zinc-500">
                 {lifecycle.activeTotal} Active • {lifecycle.approved} Completed
               </span>
             </div>
@@ -753,58 +753,58 @@ export default function WorkspaceDashboardPage() {
       {/* ROW 1: Primary KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Employees */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#0f1424] border border-indigo-100 dark:border-indigo-500/30 hover:border-indigo-300 dark:hover:border-indigo-500/50 space-y-2 relative overflow-hidden group transition-all shadow-sm dark:shadow-lg dark:shadow-indigo-950/40">
+        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 hover:border-indigo-300 dark:hover:border-indigo-500/40 space-y-2 relative overflow-hidden group transition-all shadow-sm dark:shadow-md">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+            <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
               Total Employees
             </span>
-            <div className="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-500/25 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200/80 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
               <Users className="w-4 h-4" />
             </div>
           </div>
-          <p className="text-3xl font-black text-zinc-900 dark:text-white">{kpis.totalEmployees}</p>
-          <p className="text-[11px] text-zinc-500 dark:text-zinc-400">Active company staff</p>
+          <p className="text-3xl font-black text-slate-900 dark:text-white">{kpis.totalEmployees}</p>
+          <p className="text-[11px] text-slate-500 dark:text-zinc-400">Active company staff</p>
         </div>
 
         {/* Total Departments */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#0a1822] border border-cyan-100 dark:border-cyan-500/30 hover:border-cyan-300 dark:hover:border-cyan-500/50 space-y-2 relative overflow-hidden group transition-all shadow-sm dark:shadow-lg dark:shadow-cyan-950/40">
+        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 hover:border-cyan-300 dark:hover:border-cyan-500/40 space-y-2 relative overflow-hidden group transition-all shadow-sm dark:shadow-md">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">
+            <span className="text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
               Total Departments
             </span>
-            <div className="w-8 h-8 rounded-lg bg-cyan-50 dark:bg-cyan-500/15 border border-cyan-200 dark:border-cyan-500/25 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200/80 dark:border-cyan-500/20 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
               <Building className="w-4 h-4" />
             </div>
           </div>
-          <p className="text-3xl font-black text-zinc-900 dark:text-white">{kpis.totalDepartments}</p>
-          <p className="text-[11px] text-zinc-500 dark:text-zinc-400">Active divisions</p>
+          <p className="text-3xl font-black text-slate-900 dark:text-white">{kpis.totalDepartments}</p>
+          <p className="text-[11px] text-slate-500 dark:text-zinc-400">Active divisions</p>
         </div>
 
         {/* Active Projects */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#0a1c17] border border-emerald-100 dark:border-emerald-500/30 hover:border-emerald-300 dark:hover:border-emerald-500/50 space-y-2 relative overflow-hidden group transition-all shadow-sm dark:shadow-lg dark:shadow-emerald-950/40">
+        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 hover:border-emerald-300 dark:hover:border-emerald-500/40 space-y-2 relative overflow-hidden group transition-all shadow-sm dark:shadow-md">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
               Active Projects
             </span>
-            <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/25 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
               <Briefcase className="w-4 h-4" />
             </div>
           </div>
-          <p className="text-3xl font-black text-zinc-900 dark:text-white">{kpis.activeProjects}</p>
-          <p className="text-[11px] text-zinc-500 dark:text-zinc-400">In-flight initiatives</p>
+          <p className="text-3xl font-black text-slate-900 dark:text-white">{kpis.activeProjects}</p>
+          <p className="text-[11px] text-slate-500 dark:text-zinc-400">In-flight initiatives</p>
         </div>
 
         {/* Tasks Awaiting Review */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#20180a] border border-amber-100 dark:border-amber-500/30 hover:border-amber-300 dark:hover:border-amber-500/50 space-y-2 relative overflow-hidden group transition-all shadow-sm dark:shadow-lg dark:shadow-amber-950/40">
+        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 hover:border-amber-300 dark:hover:border-amber-500/50 space-y-2 relative overflow-hidden group transition-all shadow-sm dark:shadow-md">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+            <span className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
               Awaiting Review
             </span>
-            <div className="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/25 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center">
               <Clock className="w-4 h-4" />
             </div>
           </div>
-          <p className="text-3xl font-black text-amber-600 dark:text-amber-300">{kpis.tasksAwaitingReview}</p>
+          <p className="text-3xl font-black text-amber-600 dark:text-amber-400">{kpis.tasksAwaitingReview}</p>
           <Link
             href={`/c/${companySlug}/review`}
             className="text-[11px] text-amber-700 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300 font-semibold inline-flex items-center gap-1"
@@ -817,7 +817,7 @@ export default function WorkspaceDashboardPage() {
       {/* ROW 2: Status Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Overdue Tasks */}
-        <div className="p-5 rounded-2xl bg-red-50/70 dark:bg-[#220d12] border-2 border-red-200 dark:border-red-500/40 space-y-2 relative shadow-sm dark:shadow-lg dark:shadow-red-950/40">
+        <div className="p-5 rounded-2xl bg-red-50/70 dark:bg-zinc-900 border-2 border-red-300 dark:border-red-500/40 space-y-2 relative shadow-sm dark:shadow-md">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-red-700 dark:text-red-300">Overdue Tasks</span>
             <AlertTriangle className="w-4 h-4 text-red-600 dark:text-red-400 animate-pulse" />
@@ -827,19 +827,19 @@ export default function WorkspaceDashboardPage() {
         </div>
 
         {/* In Progress Tasks */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#0e131d] border border-slate-200 dark:border-zinc-800/80 hover:border-slate-300 dark:hover:border-zinc-700 space-y-2 shadow-sm dark:shadow-none transition-all">
+        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 space-y-2 shadow-sm dark:shadow-md">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
               In Progress
             </span>
             <Clock className="w-4 h-4 text-sky-600 dark:text-sky-400" />
           </div>
-          <p className="text-3xl font-black text-zinc-900 dark:text-white">{kpis.inProgressTasks}</p>
-          <p className="text-[11px] text-zinc-500 dark:text-zinc-400">Actively being worked</p>
+          <p className="text-3xl font-black text-slate-900 dark:text-white">{kpis.inProgressTasks}</p>
+          <p className="text-[11px] text-slate-500 dark:text-zinc-400">Actively being worked</p>
         </div>
 
         {/* Approved This Month */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#0e131d] border border-slate-200 dark:border-zinc-800/80 hover:border-slate-300 dark:hover:border-zinc-700 space-y-2 shadow-sm dark:shadow-none transition-all">
+        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 space-y-2 shadow-sm dark:shadow-md">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
               Approved This Month
@@ -847,11 +847,11 @@ export default function WorkspaceDashboardPage() {
             <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           </div>
           <p className="text-3xl font-black text-emerald-600 dark:text-emerald-400">{kpis.approvedThisMonth}</p>
-          <p className="text-[11px] text-zinc-500 dark:text-zinc-400">Accepted deliverables</p>
+          <p className="text-[11px] text-slate-500 dark:text-zinc-400">Accepted deliverables</p>
         </div>
 
         {/* Upcoming Deadlines (Next 7 days) */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#0e131d] border border-slate-200 dark:border-zinc-800/80 hover:border-slate-300 dark:hover:border-zinc-700 space-y-2 shadow-sm dark:shadow-none transition-all">
+        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 space-y-2 shadow-sm dark:shadow-md">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400">
               Upcoming Deadlines
@@ -859,12 +859,12 @@ export default function WorkspaceDashboardPage() {
             <Calendar className="w-4 h-4 text-purple-600 dark:text-purple-400" />
           </div>
           <p className="text-3xl font-black text-purple-700 dark:text-purple-300">{kpis.upcomingDeadlines}</p>
-          <p className="text-[11px] text-zinc-500 dark:text-zinc-400">Due within next 7 days</p>
+          <p className="text-[11px] text-slate-500 dark:text-zinc-400">Due within next 7 days</p>
         </div>
       </div>
 
       {/* SCALABLE EMPLOYEE WORKLOAD & LIFECYCLE SECTION (SCALES TO 50-100+ EMPLOYEES) */}
-      <div className="p-6 rounded-2xl bg-white dark:bg-[#0c0f17] border border-slate-200 dark:border-zinc-800/80 space-y-6 shadow-sm dark:shadow-xl">
+      <div className="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 space-y-6 shadow-sm dark:shadow-xl">
         {/* Header & View Mode Switcher */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
@@ -886,11 +886,10 @@ export default function WorkspaceDashboardPage() {
             <div className="flex items-center p-1 rounded-xl bg-slate-100 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
               <button
                 onClick={() => setViewMode('chart')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
-                  viewMode === 'chart'
-                    ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-sm'
-                    : 'text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
-                }`}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer ${viewMode === 'chart'
+                  ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-sm'
+                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
+                  }`}
                 title="Stacked Bar Chart View"
               >
                 <BarChart3 className="w-3.5 h-3.5" />
@@ -898,11 +897,10 @@ export default function WorkspaceDashboardPage() {
               </button>
               <button
                 onClick={() => setViewMode('cards')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
-                  viewMode === 'cards'
-                    ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-sm'
-                    : 'text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
-                }`}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer ${viewMode === 'cards'
+                  ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-sm'
+                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
+                  }`}
                 title="Member Cards View"
               >
                 <LayoutGrid className="w-3.5 h-3.5" />
@@ -937,70 +935,66 @@ export default function WorkspaceDashboardPage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <button
               onClick={() => setSelectedStatusFilter(selectedStatusFilter === 'overloaded' ? 'all' : 'overloaded')}
-              className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                selectedStatusFilter === 'overloaded'
-                  ? 'bg-rose-500/20 border-rose-500/60 ring-1 ring-rose-500/50'
-                  : 'bg-zinc-950/50 border-zinc-800 hover:border-zinc-700'
-              }`}
+              className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${selectedStatusFilter === 'overloaded'
+                ? 'bg-rose-500/20 border-rose-500/60 ring-1 ring-rose-500/50'
+                : 'bg-slate-50 dark:bg-zinc-950 border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700'
+                }`}
             >
-              <div className="flex items-center justify-between text-rose-400 text-[11px] font-semibold">
+              <div className="flex items-center justify-between text-rose-600 dark:text-rose-400 text-[11px] font-semibold">
                 <span className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-rose-500"></span> Overloaded
                 </span>
-                <span className="font-mono text-[10px] text-zinc-500">&gt; 7 tasks</span>
+                <span className="font-mono text-[10px] text-slate-400 dark:text-zinc-500">&gt; 7 tasks</span>
               </div>
-              <p className="text-xl font-black text-white mt-1">{capacityCounts.overloaded}</p>
+              <p className="text-xl font-black text-slate-900 dark:text-white mt-1">{capacityCounts.overloaded}</p>
             </button>
 
             <button
               onClick={() => setSelectedStatusFilter(selectedStatusFilter === 'balanced' ? 'all' : 'balanced')}
-              className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                selectedStatusFilter === 'balanced'
-                  ? 'bg-emerald-500/20 border-emerald-500/60 ring-1 ring-emerald-500/50'
-                  : 'bg-zinc-950/50 border-zinc-800 hover:border-zinc-700'
-              }`}
+              className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${selectedStatusFilter === 'balanced'
+                ? 'bg-emerald-500/20 border-emerald-500/60 ring-1 ring-emerald-500/50'
+                : 'bg-slate-50 dark:bg-zinc-950 border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700'
+                }`}
             >
-              <div className="flex items-center justify-between text-emerald-400 text-[11px] font-semibold">
+              <div className="flex items-center justify-between text-emerald-600 dark:text-emerald-400 text-[11px] font-semibold">
                 <span className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-500"></span> Balanced
                 </span>
-                <span className="font-mono text-[10px] text-zinc-500">3-7 tasks</span>
+                <span className="font-mono text-[10px] text-slate-400 dark:text-zinc-500">3-7 tasks</span>
               </div>
-              <p className="text-xl font-black text-white mt-1">{capacityCounts.balanced}</p>
+              <p className="text-xl font-black text-slate-900 dark:text-white mt-1">{capacityCounts.balanced}</p>
             </button>
 
             <button
               onClick={() => setSelectedStatusFilter(selectedStatusFilter === 'available' ? 'all' : 'available')}
-              className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                selectedStatusFilter === 'available'
-                  ? 'bg-sky-500/20 border-sky-500/60 ring-1 ring-sky-500/50'
-                  : 'bg-zinc-950/50 border-zinc-800 hover:border-zinc-700'
-              }`}
+              className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${selectedStatusFilter === 'available'
+                ? 'bg-sky-500/20 border-sky-500/60 ring-1 ring-sky-500/50'
+                : 'bg-slate-50 dark:bg-zinc-950 border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700'
+                }`}
             >
-              <div className="flex items-center justify-between text-sky-400 text-[11px] font-semibold">
+              <div className="flex items-center justify-between text-sky-600 dark:text-sky-400 text-[11px] font-semibold">
                 <span className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-sky-500"></span> Available
                 </span>
-                <span className="font-mono text-[10px] text-zinc-500">&lt; 3 tasks</span>
+                <span className="font-mono text-[10px] text-slate-400 dark:text-zinc-500">&lt; 3 tasks</span>
               </div>
-              <p className="text-xl font-black text-white mt-1">{capacityCounts.available}</p>
+              <p className="text-xl font-black text-slate-900 dark:text-white mt-1">{capacityCounts.available}</p>
             </button>
 
             <button
               onClick={() => setSelectedStatusFilter(selectedStatusFilter === 'overdue' ? 'all' : 'overdue')}
-              className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                selectedStatusFilter === 'overdue'
-                  ? 'bg-amber-500/20 border-amber-500/60 ring-1 ring-amber-500/50'
-                  : 'bg-zinc-950/50 border-zinc-800 hover:border-zinc-700'
-              }`}
+              className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${selectedStatusFilter === 'overdue'
+                ? 'bg-amber-500/20 border-amber-500/60 ring-1 ring-amber-500/50'
+                : 'bg-slate-50 dark:bg-zinc-950 border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700'
+                }`}
             >
-              <div className="flex items-center justify-between text-amber-400 text-[11px] font-semibold">
+              <div className="flex items-center justify-between text-amber-600 dark:text-amber-400 text-[11px] font-semibold">
                 <span className="flex items-center gap-1.5">
-                  <AlertTriangle className="w-3 h-3 text-amber-400" /> Overdue Risk
+                  <AlertTriangle className="w-3 h-3 text-amber-500 dark:text-amber-400" /> Overdue Risk
                 </span>
-                <span className="font-mono text-[10px] text-zinc-500">Has Overdue</span>
+                <span className="font-mono text-[10px] text-slate-400 dark:text-zinc-500">Has Overdue</span>
               </div>
-              <p className="text-xl font-black text-amber-300 mt-1">{capacityCounts.withOverdue}</p>
+              <p className="text-xl font-black text-amber-600 dark:text-amber-300 mt-1">{capacityCounts.withOverdue}</p>
             </button>
           </div>
         )}
@@ -1009,18 +1003,18 @@ export default function WorkspaceDashboardPage() {
         <div className="flex flex-col sm:flex-row flex-wrap items-center gap-3 pt-2">
           {/* Search Member input */}
           <div className="relative flex-1 min-w-[220px] w-full">
-            <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-slate-400 dark:text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search member by name, email, or dept..."
-              className="w-full bg-slate-50 dark:bg-zinc-950/90 border border-slate-200 dark:border-zinc-800 rounded-xl pl-9 pr-8 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:bg-white dark:focus:bg-zinc-900 transition-all"
+              className="w-full bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl pl-9 pr-8 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-all"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:text-zinc-500 dark:hover:text-zinc-300"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -1032,7 +1026,7 @@ export default function WorkspaceDashboardPage() {
             <select
               value={selectedDeptFilter}
               onChange={(e) => setSelectedDeptFilter(e.target.value)}
-              className="bg-zinc-950/90 border border-zinc-800 text-xs text-zinc-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-emerald-500 cursor-pointer"
+              className="bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs text-slate-800 dark:text-zinc-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-emerald-500 cursor-pointer"
             >
               <option value="all">All Departments</option>
               {data.departments.map((d) => (
@@ -1047,7 +1041,7 @@ export default function WorkspaceDashboardPage() {
           <select
             value={selectedStatusFilter}
             onChange={(e) => setSelectedStatusFilter(e.target.value)}
-            className="bg-zinc-950/90 border border-zinc-800 text-xs text-zinc-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-emerald-500 cursor-pointer"
+            className="bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs text-slate-800 dark:text-zinc-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-emerald-500 cursor-pointer"
           >
             <option value="all">All Capacities</option>
             <option value="overloaded">Overloaded (&gt; 7 tasks)</option>
@@ -1059,11 +1053,11 @@ export default function WorkspaceDashboardPage() {
 
           {/* Sort Selector */}
           <div className="flex items-center gap-1.5">
-            <span className="text-[11px] text-zinc-500 hidden sm:inline">Sort:</span>
+            <span className="text-[11px] text-slate-400 dark:text-zinc-500 hidden sm:inline">Sort:</span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="bg-zinc-950/90 border border-zinc-800 text-xs text-zinc-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-emerald-500 cursor-pointer"
+              className="bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs text-slate-800 dark:text-zinc-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-emerald-500 cursor-pointer"
             >
               <option value="workload_desc">Highest Workload</option>
               <option value="overdue_desc">Most Overdue</option>
@@ -1077,17 +1071,16 @@ export default function WorkspaceDashboardPage() {
           <button
             onClick={handleResetAllFilters}
             disabled={!isFiltered}
-            className={`px-3 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
-              isFiltered
-                ? 'bg-rose-500/15 border border-rose-500/30 text-rose-300 hover:bg-rose-500/25 hover:text-white shadow-sm'
-                : 'bg-zinc-950/60 border border-zinc-800 text-zinc-600 cursor-not-allowed opacity-50'
-            }`}
+            className={`px-3 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer ${isFiltered
+              ? 'bg-rose-500/15 border border-rose-500/30 text-rose-600 dark:text-rose-300 hover:bg-rose-500/25 shadow-sm'
+              : 'bg-slate-100 dark:bg-zinc-950/60 border border-slate-200 dark:border-zinc-800 text-slate-400 dark:text-zinc-600 cursor-not-allowed opacity-50'
+              }`}
             title="Reset all filters, search query, and sorting to defaults"
           >
-            <RotateCcw className={`w-3.5 h-3.5 ${isFiltered ? 'text-rose-400' : 'text-zinc-600'}`} />
+            <RotateCcw className={`w-3.5 h-3.5 ${isFiltered ? 'text-rose-500 dark:text-rose-400' : 'text-slate-400 dark:text-zinc-600'}`} />
             <span>Reset All Filters</span>
             {isFiltered && (
-              <span className="w-4 h-4 rounded-full bg-rose-500/30 text-rose-200 text-[10px] flex items-center justify-center font-bold">
+              <span className="w-4 h-4 rounded-full bg-rose-500/30 text-rose-700 dark:text-rose-200 text-[10px] flex items-center justify-center font-bold">
                 {activeFilterCount}
               </span>
             )}
@@ -1095,8 +1088,8 @@ export default function WorkspaceDashboardPage() {
         </div>
 
         {/* Legend Pills */}
-        <div className="flex flex-wrap items-center gap-4 text-xs pt-1 border-t border-zinc-800/60">
-          <div className="flex items-center gap-1.5 text-zinc-300">
+        <div className="flex flex-wrap items-center gap-4 text-xs pt-1 border-t border-slate-200 dark:border-zinc-800/60">
+          <div className="flex items-center gap-1.5 text-slate-700 dark:text-zinc-300">
             <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>
             <span>Completed</span>
           </div>
@@ -1183,7 +1176,7 @@ export default function WorkspaceDashboardPage() {
                 </BarChart>
               </ResponsiveContainer>
             </div>
-            <p className="text-[11px] text-slate-600 dark:text-zinc-400 text-center italic py-2 px-3 rounded-xl bg-slate-100 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
+            <p className="text-[11px] text-zinc-600 dark:text-zinc-400 text-center italic py-2 px-3 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
               💡 Tip: Click on any employee's bar to inspect their full assigned task breakdown.
             </p>
           </div>
@@ -1194,7 +1187,7 @@ export default function WorkspaceDashboardPage() {
               <div
                 key={emp.employee_id}
                 onClick={() => setSelectedEmployee(emp)}
-                className="p-4 rounded-xl bg-slate-50/70 dark:bg-zinc-950/70 border border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 transition-all space-y-3 cursor-pointer group hover:bg-slate-100/70 dark:hover:bg-zinc-950 shadow-sm dark:shadow-md"
+                className="p-4 rounded-xl bg-zinc-50/70 dark:bg-zinc-950/70 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all space-y-3 cursor-pointer group hover:bg-zinc-100/70 dark:hover:bg-zinc-950 shadow-sm dark:shadow-md"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -1242,19 +1235,19 @@ export default function WorkspaceDashboardPage() {
 
                 {/* Lifecycle counts row */}
                 <div className="grid grid-cols-4 gap-1.5 text-center pt-1 border-t border-zinc-200 dark:border-zinc-800/80 text-[11px]">
-                  <div className="p-1 rounded bg-slate-100 dark:bg-zinc-900/60 border border-slate-200/60 dark:border-transparent">
+                  <div className="p-1 rounded bg-zinc-100 dark:bg-zinc-900/60 border border-zinc-200/60 dark:border-transparent">
                     <p className="text-[9px] text-zinc-500 dark:text-zinc-400">Done</p>
                     <p className="font-bold text-emerald-600 dark:text-emerald-400">{emp.completed}</p>
                   </div>
-                  <div className="p-1 rounded bg-slate-100 dark:bg-zinc-900/60 border border-slate-200/60 dark:border-transparent">
+                  <div className="p-1 rounded bg-zinc-100 dark:bg-zinc-900/60 border border-zinc-200/60 dark:border-transparent">
                     <p className="text-[9px] text-zinc-500 dark:text-zinc-400">Active</p>
                     <p className="font-bold text-sky-600 dark:text-sky-400">{emp.in_progress}</p>
                   </div>
-                  <div className="p-1 rounded bg-slate-100 dark:bg-zinc-900/60 border border-slate-200/60 dark:border-transparent">
+                  <div className="p-1 rounded bg-zinc-100 dark:bg-zinc-900/60 border border-zinc-200/60 dark:border-transparent">
                     <p className="text-[9px] text-zinc-500 dark:text-zinc-400">Review</p>
                     <p className="font-bold text-amber-600 dark:text-amber-400">{emp.under_review}</p>
                   </div>
-                  <div className="p-1 rounded bg-slate-100 dark:bg-zinc-900/60 border border-slate-200/60 dark:border-transparent">
+                  <div className="p-1 rounded bg-zinc-100 dark:bg-zinc-900/60 border border-zinc-200/60 dark:border-transparent">
                     <p className="text-[9px] text-zinc-500 dark:text-zinc-400">Overdue</p>
                     <p className="font-bold text-rose-600 dark:text-rose-400">{emp.overdue}</p>
                   </div>
@@ -1273,23 +1266,23 @@ export default function WorkspaceDashboardPage() {
 
         {/* PAGINATION CONTROLS (Enables smooth navigation across 50 to 100+ employees) */}
         {totalEmployees > 0 && (
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-zinc-200 dark:border-zinc-800/60 text-xs">
-            <div className="text-zinc-500 dark:text-zinc-400">
-              Showing <span className="text-zinc-900 dark:text-white font-semibold">{pageSize === 9999 ? 1 : (currentPage - 1) * pageSize + 1}</span> to{' '}
-              <span className="text-zinc-900 dark:text-white font-semibold">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-200 dark:border-zinc-800/60 text-xs">
+            <div className="text-slate-500 dark:text-zinc-400">
+              Showing <span className="text-slate-900 dark:text-white font-semibold">{pageSize === 9999 ? 1 : (currentPage - 1) * pageSize + 1}</span> to{' '}
+              <span className="text-slate-900 dark:text-white font-semibold">
                 {pageSize === 9999 ? totalEmployees : Math.min(currentPage * pageSize, totalEmployees)}
               </span>{' '}
-              of <span className="text-white font-semibold">{totalEmployees}</span> team members
+              of <span className="text-slate-900 dark:text-white font-semibold">{totalEmployees}</span> team members
             </div>
 
             <div className="flex items-center gap-3">
               {/* Page size selector */}
-              <div className="flex items-center gap-1.5 text-zinc-400">
+              <div className="flex items-center gap-1.5 text-slate-500 dark:text-zinc-400">
                 <span>Per page:</span>
                 <select
                   value={pageSize}
                   onChange={(e) => setPageSize(Number(e.target.value))}
-                  className="bg-zinc-950 border border-zinc-800 text-xs text-zinc-300 rounded-lg px-2 py-1 focus:outline-none cursor-pointer"
+                  className="bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs text-slate-800 dark:text-zinc-300 rounded-lg px-2 py-1 focus:outline-none cursor-pointer"
                 >
                   <option value={10}>10</option>
                   <option value={20}>20</option>
@@ -1304,17 +1297,17 @@ export default function WorkspaceDashboardPage() {
                   <button
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                     disabled={currentPage === 1}
-                    className="p-1.5 rounded-lg bg-zinc-950 border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                    className="p-1.5 rounded-lg bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
-                  <span className="px-2 text-zinc-400 text-xs">
+                  <span className="px-2 text-slate-600 dark:text-zinc-400 text-xs">
                     {currentPage} / {totalPages}
                   </span>
                   <button
                     onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                     disabled={currentPage === totalPages}
-                    className="p-1.5 rounded-lg bg-zinc-950 border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                    className="p-1.5 rounded-lg bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -1328,13 +1321,13 @@ export default function WorkspaceDashboardPage() {
       {/* ROW 3: Charts (Donut Task Status & Bar Department Workload) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Donut Chart: Task Status Distribution */}
-        <div className="p-6 rounded-2xl bg-white dark:bg-[#0c0f17] border border-slate-200 dark:border-zinc-800/80 space-y-4 shadow-sm dark:shadow-xl">
+        <div className="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 space-y-4 shadow-sm dark:shadow-xl">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <CheckSquare className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
               <span>Task Status Distribution</span>
             </h2>
-            <span className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">Status Breakdown</span>
+            <span className="text-[11px] text-slate-500 dark:text-zinc-400 font-mono">Status Breakdown</span>
           </div>
 
           <div className="h-64 w-full">
@@ -1376,13 +1369,13 @@ export default function WorkspaceDashboardPage() {
         </div>
 
         {/* Bar Chart: Department Workload */}
-        <div className="p-6 rounded-2xl bg-white dark:bg-[#0c0f17] border border-slate-200 dark:border-zinc-800/80 space-y-4 shadow-sm dark:shadow-xl">
+        <div className="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 space-y-4 shadow-sm dark:shadow-xl">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Building className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
               <span>Department Workload</span>
             </h2>
-            <span className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">Tasks per division</span>
+            <span className="text-[11px] text-slate-500 dark:text-zinc-400 font-mono">Tasks per division</span>
           </div>
 
           <div className="h-64 w-full">
@@ -1424,13 +1417,13 @@ export default function WorkspaceDashboardPage() {
       {/* ROW 4: Charts (Line Weekly Trend & Bar Priority Distribution) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Line Chart: Weekly Task Completion Trend */}
-        <div className="p-6 rounded-2xl bg-white dark:bg-[#0c0f17] border border-slate-200 dark:border-zinc-800/80 space-y-4 shadow-sm dark:shadow-xl">
+        <div className="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 space-y-4 shadow-sm dark:shadow-xl">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <TrendingUp className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span>Weekly Task Completion Trend</span>
             </h2>
-            <span className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">Last 8 Weeks</span>
+            <span className="text-[11px] text-slate-500 dark:text-zinc-400 font-mono">Last 8 Weeks</span>
           </div>
 
           <div className="h-64 w-full">
@@ -1468,13 +1461,13 @@ export default function WorkspaceDashboardPage() {
         </div>
 
         {/* Bar Chart: Priority Distribution */}
-        <div className="p-6 rounded-2xl bg-white dark:bg-[#0c0f17] border border-slate-200 dark:border-zinc-800/80 space-y-4 shadow-sm dark:shadow-xl">
+        <div className="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 space-y-4 shadow-sm dark:shadow-xl">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
               <span>Priority Distribution</span>
             </h2>
-            <span className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">By Urgency Level</span>
+            <span className="text-[11px] text-slate-500 dark:text-zinc-400 font-mono">By Urgency Level</span>
           </div>
 
           <div className="h-64 w-full">
@@ -1510,10 +1503,10 @@ export default function WorkspaceDashboardPage() {
       </div>
 
       {/* SECTION: Tasks Due Soon (Full Width & Responsive Table) */}
-      <div className="p-6 rounded-2xl bg-white dark:bg-[#0c0f17] border border-slate-200 dark:border-zinc-800/80 space-y-4 shadow-sm dark:shadow-xl">
+      <div className="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 space-y-4 shadow-sm dark:shadow-xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/20 flex items-center justify-center text-purple-600 dark:text-purple-400">
+            <div className="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/20 flex items-center justify-center text-purple-600 dark:text-purple-400">
               <Calendar className="w-5 h-5" />
             </div>
             <div>
@@ -1539,25 +1532,25 @@ export default function WorkspaceDashboardPage() {
           </Link>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-800/80 bg-white dark:bg-zinc-950/40">
+        <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-800/80 bg-slate-50/50 dark:bg-zinc-950/40">
           <table className="w-full text-left text-xs min-w-[760px] border-collapse">
-            <thead className="text-[11px] font-bold uppercase tracking-wider bg-slate-100 dark:bg-[#111624] text-slate-700 dark:text-zinc-300 border-b border-slate-200 dark:border-zinc-800/80">
+            <thead className="text-[11px] text-slate-600 dark:text-zinc-400 uppercase tracking-wider font-semibold bg-slate-100/80 dark:bg-zinc-900/60 border-b border-slate-200 dark:border-zinc-800/80">
               <tr>
-                <th className="py-3.5 px-4 font-bold text-slate-700 dark:text-zinc-300">Task</th>
-                <th className="py-3.5 px-4 font-bold text-slate-700 dark:text-zinc-300">Department</th>
-                <th className="py-3.5 px-4 font-bold text-slate-700 dark:text-zinc-300">Assignee</th>
-                <th className="py-3.5 px-4 font-bold text-slate-700 dark:text-zinc-300">Priority</th>
-                <th className="py-3.5 px-4 font-bold text-slate-700 dark:text-zinc-300">Status</th>
-                <th className="py-3.5 px-4 font-bold text-slate-700 dark:text-zinc-300 text-right">Deadline</th>
-                <th className="py-3.5 px-4 font-bold text-slate-700 dark:text-zinc-300 text-center w-16">Action</th>
+                <th className="py-3 px-4 font-semibold">Task</th>
+                <th className="py-3 px-4 font-semibold">Department</th>
+                <th className="py-3 px-4 font-semibold">Assignee</th>
+                <th className="py-3 px-4 font-semibold">Priority</th>
+                <th className="py-3 px-4 font-semibold">Status</th>
+                <th className="py-3 px-4 font-semibold text-right">Deadline</th>
+                <th className="py-3 px-4 font-semibold text-center w-16">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800/60 text-zinc-700 dark:text-zinc-300">
+            <tbody className="divide-y divide-slate-200 dark:divide-zinc-800/60 text-slate-700 dark:text-zinc-300">
               {!data?.tables.tasksDueSoon || data.tables.tasksDueSoon.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-zinc-500 space-y-2">
-                    <CheckCircle2 className="w-8 h-8 text-zinc-600 mx-auto stroke-1" />
-                    <p className="text-xs text-zinc-400 font-medium">All caught up! No upcoming deadlines.</p>
+                  <td colSpan={7} className="py-12 text-center text-slate-400 dark:text-zinc-500 space-y-2">
+                    <CheckCircle2 className="w-8 h-8 text-slate-400 dark:text-zinc-600 mx-auto stroke-1" />
+                    <p className="text-xs text-slate-500 dark:text-zinc-400 font-medium">All caught up! No upcoming deadlines.</p>
                   </td>
                 </tr>
               ) : (
@@ -1568,13 +1561,13 @@ export default function WorkspaceDashboardPage() {
                   return (
                     <tr
                       key={task.id}
-                      className="hover:bg-zinc-800/30 transition-colors group"
+                      className="hover:bg-slate-100/60 dark:hover:bg-zinc-800/30 transition-colors group"
                     >
                       {/* Task Title */}
-                      <td className="py-3.5 px-4 font-semibold text-zinc-100 max-w-[260px]">
+                      <td className="py-3.5 px-4 font-semibold text-slate-900 dark:text-zinc-100 max-w-[260px]">
                         <Link
                           href={`/c/${companySlug}/tasks/${task.id}`}
-                          className="hover:text-indigo-400 transition-colors line-clamp-1 block"
+                          className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors line-clamp-1 block"
                           title={task.title}
                         >
                           {task.title}
@@ -1583,7 +1576,7 @@ export default function WorkspaceDashboardPage() {
 
                       {/* Department */}
                       <td className="py-3.5 px-4 whitespace-nowrap">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-zinc-800/80 text-zinc-300 border border-zinc-700/50 text-[11px]">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-800/80 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700/50 text-[11px]">
                           {task.department_name || 'General'}
                         </span>
                       </td>
@@ -1591,10 +1584,10 @@ export default function WorkspaceDashboardPage() {
                       {/* Assignee */}
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         <div className="flex items-center gap-2">
-                          <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-indigo-600/40 to-cyan-500/40 border border-indigo-500/30 flex items-center justify-center text-[10px] font-bold text-white shrink-0">
+                          <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-indigo-600/40 to-cyan-500/40 border border-indigo-500/30 flex items-center justify-center text-[10px] font-bold text-slate-800 dark:text-white shrink-0">
                             {(task.assignee_name || 'U').charAt(0).toUpperCase()}
                           </div>
-                          <span className="text-xs text-zinc-300 max-w-[140px] truncate">
+                          <span className="text-xs text-slate-800 dark:text-zinc-300 max-w-[140px] truncate">
                             {task.assignee_name || 'Unassigned'}
                           </span>
                         </div>
@@ -1625,12 +1618,12 @@ export default function WorkspaceDashboardPage() {
                       {/* Deadline */}
                       <td className="py-3.5 px-4 text-right whitespace-nowrap font-mono text-[11px]">
                         {isOverdue ? (
-                          <span className="inline-flex items-center gap-1 text-rose-400 font-semibold bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/20">
+                          <span className="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400 font-semibold bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/20">
                             <Clock className="w-3 h-3 shrink-0" />
                             {formatDate(task.due_date, 'short')} (Overdue)
                           </span>
                         ) : (
-                          <span className="text-zinc-300">
+                          <span className="text-slate-600 dark:text-zinc-300">
                             {formatDate(task.due_date, 'short')}
                           </span>
                         )}
@@ -1640,7 +1633,7 @@ export default function WorkspaceDashboardPage() {
                       <td className="py-3.5 px-4 text-center whitespace-nowrap">
                         <Link
                           href={`/c/${companySlug}/tasks/${task.id}`}
-                          className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors inline-flex items-center justify-center"
+                          className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors inline-flex items-center justify-center"
                           title="Open Task"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
@@ -1665,11 +1658,11 @@ export default function WorkspaceDashboardPage() {
           />
 
           <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-            <div className="w-screen max-w-md bg-zinc-950 border-l border-zinc-800 p-6 flex flex-col shadow-2xl space-y-5 overflow-y-auto">
+            <div className="w-screen max-w-md bg-white dark:bg-zinc-950 border-l border-slate-200 dark:border-zinc-800 p-6 flex flex-col shadow-2xl space-y-5 overflow-y-auto">
               {/* Drawer Header */}
-              <div className="flex items-start justify-between pb-4 border-b border-zinc-800/80">
+              <div className="flex items-start justify-between pb-4 border-b border-slate-200 dark:border-zinc-800/80">
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500/20 via-purple-500/20 to-emerald-500/20 border border-indigo-500/30 flex items-center justify-center text-sm font-bold text-white shadow-inner">
+                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500/20 via-purple-500/20 to-emerald-500/20 border border-indigo-500/30 flex items-center justify-center text-sm font-bold text-slate-900 dark:text-white shadow-inner">
                     {selectedEmployee.name.charAt(0).toUpperCase()}
                   </div>
                   <div>
@@ -1678,21 +1671,21 @@ export default function WorkspaceDashboardPage() {
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-zinc-400">{selectedEmployee.email}</p>
                     <div className="flex items-center gap-2 mt-1">
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 font-medium">
+                      <span className="text-[10px] px-2 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-medium">
                         {selectedEmployee.department || 'General'}
                       </span>
                       {selectedEmployee.load_status === 'overloaded' && (
-                        <span className="text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 font-bold">
+                        <span className="text-[10px] px-2 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30 font-bold">
                           Overloaded ({selectedEmployee.active_tasks} active)
                         </span>
                       )}
                       {selectedEmployee.load_status === 'balanced' && (
-                        <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold">
+                        <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-bold">
                           Balanced ({selectedEmployee.active_tasks} active)
                         </span>
                       )}
                       {selectedEmployee.load_status === 'available' && (
-                        <span className="text-[10px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30 font-bold">
+                        <span className="text-[10px] px-2 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30 font-bold">
                           Available ({selectedEmployee.active_tasks} active)
                         </span>
                       )}
@@ -1702,7 +1695,7 @@ export default function WorkspaceDashboardPage() {
 
                 <button
                   onClick={() => setSelectedEmployee(null)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1711,38 +1704,38 @@ export default function WorkspaceDashboardPage() {
               {/* Employee Key Metrics Grid */}
               <div className="grid grid-cols-2 gap-3">
                 <div className="p-3 rounded-xl bg-slate-50 dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 space-y-1">
-                  <span className="text-[10px] text-zinc-500 uppercase tracking-wider font-semibold">
+                  <span className="text-[10px] text-slate-500 dark:text-zinc-500 uppercase tracking-wider font-semibold">
                     Completion Velocity
                   </span>
-                  <p className="text-xl font-black text-emerald-400">
+                  <p className="text-xl font-black text-emerald-600 dark:text-emerald-400">
                     {selectedEmployee.completion_rate || 0}%
                   </p>
-                  <p className="text-[10px] text-zinc-500">{selectedEmployee.completed} of {selectedEmployee.total} approved</p>
+                  <p className="text-[10px] text-slate-500 dark:text-zinc-500">{selectedEmployee.completed} of {selectedEmployee.total} approved</p>
                 </div>
 
                 <div className="p-3 rounded-xl bg-slate-50 dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 space-y-1">
-                  <span className="text-[10px] text-zinc-500 uppercase tracking-wider font-semibold">
+                  <span className="text-[10px] text-slate-500 dark:text-zinc-500 uppercase tracking-wider font-semibold">
                     In Review & Revision
                   </span>
-                  <p className="text-xl font-black text-amber-400">
+                  <p className="text-xl font-black text-amber-600 dark:text-amber-400">
                     {(selectedEmployee.under_review || 0) + (selectedEmployee.revision_required || 0)}
                   </p>
-                  <p className="text-[10px] text-zinc-500">Awaiting sign-off</p>
+                  <p className="text-[10px] text-slate-500 dark:text-zinc-500">Awaiting sign-off</p>
                 </div>
               </div>
 
               {/* Workload Progress Bar */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-zinc-400">Lifecycle Progress</span>
-                  <span className="font-mono text-white text-[11px]">
+                  <span className="text-slate-500 dark:text-zinc-400">Lifecycle Progress</span>
+                  <span className="font-mono text-slate-900 dark:text-white text-[11px]">
                     {selectedEmployee.completed}/{selectedEmployee.total} Tasks
                   </span>
                 </div>
-                <div className="h-2 w-full bg-zinc-800 rounded-full overflow-hidden flex">
+                <div className="h-2 w-full bg-slate-200 dark:bg-zinc-800 rounded-full overflow-hidden flex">
                   <div
                     style={{ width: `${selectedEmployee.completion_rate || 0}%` }}
-                    className="bg-emerald-400 rounded-full"
+                    className="bg-emerald-500 dark:bg-emerald-400 rounded-full"
                   />
                 </div>
               </div>
@@ -1755,16 +1748,16 @@ export default function WorkspaceDashboardPage() {
                   </h4>
                   <Link
                     href={`/c/${companySlug}/tasks`}
-                    className="text-[11px] text-emerald-400 hover:text-emerald-300 font-semibold inline-flex items-center gap-1"
+                    className="text-[11px] text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 font-semibold inline-flex items-center gap-1"
                   >
                     View All Tasks <ExternalLink className="w-3 h-3" />
                   </Link>
                 </div>
 
-                <div className="divide-y divide-zinc-800/80 overflow-y-auto flex-1 pr-1 space-y-2">
+                <div className="divide-y divide-slate-200 dark:divide-zinc-800/80 overflow-y-auto flex-1 pr-1 space-y-2">
                   {!selectedEmployee.tasks || selectedEmployee.tasks.length === 0 ? (
-                    <div className="py-12 text-center text-zinc-500 space-y-2">
-                      <CheckCircle2 className="w-8 h-8 mx-auto text-zinc-600" />
+                    <div className="py-12 text-center text-slate-400 dark:text-zinc-500 space-y-2">
+                      <CheckCircle2 className="w-8 h-8 mx-auto text-slate-400 dark:text-zinc-600" />
                       <p className="text-xs">No tasks currently assigned to this team member.</p>
                     </div>
                   ) : (
@@ -1796,9 +1789,8 @@ export default function WorkspaceDashboardPage() {
                           </span>
 
                           <span
-                            className={`font-mono text-[10px] ${
-                              task.is_overdue ? 'text-rose-400 font-bold' : 'text-zinc-500'
-                            }`}
+                            className={`font-mono text-[10px] ${task.is_overdue ? 'text-rose-600 dark:text-rose-400 font-bold' : 'text-slate-500 dark:text-zinc-500'
+                              }`}
                           >
                             {task.due_date ? formatDate(task.due_date, 'short') : 'No deadline'}
                             {task.is_overdue && ' (Overdue)'}

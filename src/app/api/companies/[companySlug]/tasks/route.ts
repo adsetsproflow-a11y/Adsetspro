@@ -172,6 +172,22 @@ export async function GET(
     let projMap = new Map<string, string>();
     (projsRes.data || []).forEach((p: any) => projMap.set(p.id, p.name));
 
+    // Fetch comment counts for these tasks
+    let commentCountMap = new Map<string, number>();
+    if (taskIds.length > 0) {
+      try {
+        const { data: comments } = await adminClient
+          .from('task_comments')
+          .select('task_id')
+          .in('task_id', taskIds);
+        (comments || []).forEach((c: any) => {
+          commentCountMap.set(c.task_id, (commentCountMap.get(c.task_id) || 0) + 1);
+        });
+      } catch (err) {
+        console.warn('Could not fetch task comment counts:', err);
+      }
+    }
+
     // 7. Format task response
     let formattedTasks = tasks.map((t) => {
       const assignee = taskAssigneeMap.get(t.id);
@@ -193,6 +209,7 @@ export async function GET(
         assignee_id: assignee?.employee_id || null,
         assignee_name: assignee?.full_name || 'Unassigned',
         assignee_avatar: assignee?.avatar_url || null,
+        comment_count: commentCountMap.get(t.id) || 0,
       };
     });
 
@@ -240,6 +257,7 @@ export async function POST(
       priority,
       start_date,
       due_date,
+      status,
     } = body;
 
     let sanitizedTaskUrl: string | null = null;
@@ -429,7 +447,7 @@ export async function POST(
         title: title.trim(),
         description: description.trim(),
         task_url: sanitizedTaskUrl,
-        status: 'assigned',
+        status: status && ['assigned', 'in_progress', 'submitted_for_review', 'revision_required', 'approved', 'blocked'].includes(status) ? status : 'assigned',
         priority: priority || 'medium',
         start_date: start_date ? new Date(start_date).toISOString() : null,
         due_date: due_date ? new Date(due_date).toISOString() : null,

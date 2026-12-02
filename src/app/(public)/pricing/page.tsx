@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState } from 'react';
@@ -193,11 +194,10 @@ export default function PricingPage() {
           {/* FREE Plan Card */}
           <div
             onClick={() => selectPlanAndScroll('FREE (₹0 - 3 Users)')}
-            className={`relative rounded-3xl p-8 flex flex-col justify-between transition-all duration-300 cursor-pointer ${
-              selectedPlan === 'FREE (₹0 - 3 Users)'
+            className={`relative rounded-3xl p-8 flex flex-col justify-between transition-all duration-300 cursor-pointer ${selectedPlan === 'FREE (₹0 - 3 Users)'
                 ? 'bg-[#0f1424] border-2 border-pink-500 shadow-[0_0_40px_-5px_rgba(236,72,153,0.45)] ring-2 ring-pink-500/40 scale-[1.01]'
                 : 'bg-[#0b0f19]/90 border border-zinc-800/80 hover:border-zinc-700 hover:bg-[#0c101c] shadow-xl'
-            }`}
+              }`}
           >
             {selectedPlan === 'FREE (₹0 - 3 Users)' && (
               <div className="absolute top-4 right-4 flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-pink-500/20 border border-pink-500 text-pink-300 text-[11px] font-bold">
@@ -220,11 +220,10 @@ export default function PricingPage() {
                   e.stopPropagation();
                   selectPlanAndScroll('FREE (₹0 - 3 Users)');
                 }}
-                className={`w-full py-2.5 px-4 rounded-xl border font-bold text-xs transition-all cursor-pointer shadow-sm mb-8 ${
-                  selectedPlan === 'FREE (₹0 - 3 Users)'
+                className={`w-full py-2.5 px-4 rounded-xl border font-bold text-xs transition-all cursor-pointer shadow-sm mb-8 ${selectedPlan === 'FREE (₹0 - 3 Users)'
                     ? 'bg-pink-500 border-pink-500 text-white shadow-pink-500/30'
                     : 'border-pink-500/40 text-pink-300 hover:bg-pink-500/10 hover:border-pink-500'
-                }`}
+                  }`}
               >
                 {selectedPlan === 'FREE (₹0 - 3 Users)' ? '✓ Selected Plan' : 'Get started'}
               </button>
@@ -250,11 +249,10 @@ export default function PricingPage() {
           {/* PREMIUM Plan Card (Most Popular) */}
           <div
             onClick={() => selectPlanAndScroll('PREMIUM (₹300/mo)')}
-            className={`relative rounded-3xl p-8 flex flex-col justify-between transition-all duration-300 cursor-pointer relative group ${
-              selectedPlan === 'PREMIUM (₹300/mo)'
+            className={`relative rounded-3xl p-8 flex flex-col justify-between transition-all duration-300 cursor-pointer relative group ${selectedPlan === 'PREMIUM (₹300/mo)'
                 ? 'bg-[#0f1424] border-2 border-pink-500 shadow-[0_0_50px_-5px_rgba(236,72,153,0.55)] ring-2 ring-pink-500/40 scale-[1.01]'
                 : 'bg-[#0b0f19]/95 border-2 border-pink-500/70 hover:border-pink-400 hover:bg-[#0c101c] shadow-[0_0_30px_-10px_rgba(236,72,153,0.25)]'
-            }`}
+              }`}
           >
             {/* MOST POPULAR Pill */}
             <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-gradient-to-r from-purple-600 to-pink-500 text-[10px] font-bold text-white uppercase tracking-wider shadow-md">
@@ -387,11 +385,10 @@ export default function PricingPage() {
                       key={plan.id}
                       type="button"
                       onClick={() => setSelectedPlan(plan.id)}
-                      className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
-                        selectedPlan === plan.id
+                      className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${selectedPlan === plan.id
                           ? 'bg-gradient-to-r from-pink-500/20 to-purple-600/20 border-pink-500 text-white shadow-md shadow-pink-500/20 ring-1 ring-pink-500/50'
                           : 'bg-zinc-900/60 border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700'
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-white">{plan.id}</span>
@@ -414,11 +411,10 @@ export default function PricingPage() {
                       key={size}
                       type="button"
                       onClick={() => setTeamSize(size)}
-                      className={`p-2.5 rounded-xl border text-xs font-semibold transition-all text-center cursor-pointer ${
-                        teamSize === size
+                      className={`p-2.5 rounded-xl border text-xs font-semibold transition-all text-center cursor-pointer ${teamSize === size
                           ? 'bg-cyan-500/20 border-cyan-500 text-cyan-300 shadow-sm'
                           : 'bg-zinc-900/60 border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700'
-                      }`}
+                        }`}
                     >
                       {size}
                     </button>
@@ -543,8 +539,8 @@ export default function PricingPage() {
                         {selectedPlan.includes('FREE')
                           ? 'Activate 7-Day Free Experience (₹0)'
                           : selectedPlan.includes('PREMIUM')
-                          ? 'Get Started with PREMIUM (₹300/mo)'
-                          : 'Request Enterprise Proposal'}
+                            ? 'Get Started with PREMIUM (₹300/mo)'
+                            : 'Request Enterprise Proposal'}
                       </span>
                     </>
                   )}

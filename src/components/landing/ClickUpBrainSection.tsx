@@ -40,25 +40,25 @@ const FEATURES: {
   {
     key: 'knowledge',
     accent: 'cyan',
-    eyebrow: 'Knowledge',
-    title: 'Autonomous Knowledge Mesh',
-    body: 'Instant answers synthesized directly from your code commits, project PRDs, database schemas, and team channel threads.',
+    eyebrow: 'Workspace',
+    title: 'Intelligent Project Workspace',
+    body: 'Manage project tasks, team conversations, project updates, and workflow insights seamlessly in one centralized workspace.',
     icon: Network,
   },
   {
     key: 'planning',
     accent: 'violet',
-    eyebrow: 'Planning',
-    title: 'Automated Work Breakdown',
-    body: 'Deconstruct complex PRDs and customer requirements into detailed Kanban tickets with test criteria, assignees, and velocity points.',
+    eyebrow: 'Campaign Planning',
+    title: 'Automated Ad Set Breakdown',
+    body: 'Turn complex campaign briefs and client goals into structured ad sets with audiences, budgets, creative variants, and KPI targets, ready to launch.',
     icon: ListChecks,
   },
   {
     key: 'telemetry',
     accent: 'pink',
-    eyebrow: 'Telemetry',
-    title: 'Autonomous Standup & Telemetry',
-    body: 'Autonomous daily standup synthesis and milestone velocity telemetry to keep your entire team aligned without meetings.',
+    eyebrow: 'Work Tracking',
+    title: 'Real-Time Work Tracking',
+    body: 'Track every task, owner, and deadline from kickoff to delivery, with live progress updates so your entire team stays aligned without status meetings.',
     icon: Activity,
   },
 ];
@@ -132,16 +132,16 @@ export default function ClickUpBrainSection() {
   };
 
   const tickets = [
-    { id: 'AF-214', title: 'Tenant-scoped auth middleware', pts: 5, tag: 'Backend', tagCls: 'text-teal-300 bg-teal-400/10 ring-teal-400/20' },
-    { id: 'AF-215', title: 'Kanban drag & drop states', pts: 3, tag: 'Frontend', tagCls: 'text-sky-300 bg-sky-400/10 ring-sky-400/20' },
-    { id: 'AF-216', title: 'E2E tests: sprint rollover', pts: 2, tag: 'QA', tagCls: 'text-indigo-300 bg-indigo-400/10 ring-indigo-400/20' },
+    { id: 'SET-01', title: 'Lookalike 1% Purchase Converters', pts: 'Meta', tag: 'Ad Set 1', tagCls: 'text-teal-300 bg-teal-400/10 ring-teal-400/20' },
+    { id: 'SET-02', title: 'High-Intent Search Keyword Cluster', pts: 'Google', tag: 'Ad Set 2', tagCls: 'text-sky-300 bg-sky-400/10 ring-sky-400/20' },
+    { id: 'SET-03', title: 'Retargeting Creative Carousel Variants', pts: 'Display', tag: 'Ad Set 3', tagCls: 'text-indigo-300 bg-indigo-400/10 ring-indigo-400/20' },
   ];
 
   const sources = [
-    { label: 'Git Commits', icon: FolderGit2, pos: 'left-[2%] top-[8%]', color: 'text-teal-300', path: 'M 70 50 C 150 70, 190 120, 250 150' },
-    { label: 'Specs & PRDs', icon: FileText, pos: 'right-[2%] top-[8%]', color: 'text-sky-300', path: 'M 430 50 C 350 70, 310 120, 250 150' },
-    { label: 'Tenant DB', icon: Database, pos: 'left-[2%] bottom-[8%]', color: 'text-emerald-300', path: 'M 70 250 C 150 230, 190 180, 250 150' },
-    { label: 'Channels', icon: MessageSquare, pos: 'right-[2%] bottom-[8%]', color: 'text-indigo-300', path: 'M 430 250 C 350 230, 310 180, 250 150' },
+    { label: 'Tasks & Sprints', icon: ListChecks, pos: 'left-[2%] top-[8%]', color: 'text-teal-300', path: 'M 70 50 C 150 70, 190 120, 250 150' },
+    { label: 'Project Documents', icon: FileText, pos: 'right-[2%] top-[8%]', color: 'text-sky-300', path: 'M 430 50 C 350 70, 310 120, 250 150' },
+    { label: 'Workspace Data', icon: Database, pos: 'left-[2%] bottom-[8%]', color: 'text-emerald-300', path: 'M 70 250 C 150 230, 190 180, 250 150' },
+    { label: 'Team Communication', icon: MessageSquare, pos: 'right-[2%] bottom-[8%]', color: 'text-indigo-300', path: 'M 430 250 C 350 230, 310 180, 250 150' },
   ];
 
   const current = FEATURES[active];
@@ -165,20 +165,20 @@ export default function ClickUpBrainSection() {
         <div className="ai-pill relative inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold">
           <Cpu className="h-3.5 w-3.5 text-teal-300" />
           <span className="bg-gradient-to-r from-teal-200 via-sky-200 to-indigo-200 bg-clip-text font-semibold tracking-wide text-transparent">
-            Adsetspro Neural Flow OS
+            Adsetspro Flow AI
           </span>
         </div>
 
         <h2 className="text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-          Execute at{' '}
+          Accelerate Your Workflow{' '}
           <span className="ai-shimmer-text bg-gradient-to-r from-teal-300 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
-            10x Velocity
+            10x
           </span>
-          <br className="hidden sm:block" /> with Autonomous AI Intelligence
+          <br className="hidden sm:block" /> with Intelligent AI-Powered Project Management.
         </h2>
 
         <p className="mx-auto max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
-          Instant cross-project knowledge recall, automated sprint ticket synthesis, and real-time executive telemetry built for modern startups.
+          Unify Projects, Automate Workflows, Empower Teams, and Track Performance in Real Time — All in One Intelligent Workspace.
         </p>
       </div>
 
@@ -209,9 +209,8 @@ export default function ClickUpBrainSection() {
                   >
                     {/* Node on the rail */}
                     <span
-                      className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-500 ${
-                        isActive ? 'bg-[#0b0f22]' : 'bg-[#080b18]'
-                      }`}
+                      className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-500 ${isActive ? 'bg-[#0b0f22]' : 'bg-[#080b18]'
+                        }`}
                       style={{
                         boxShadow: isActive
                           ? `0 0 0 1px rgba(${a.rgb},0.6), 0 0 24px -2px rgba(${a.rgb},0.7)`
@@ -227,16 +226,14 @@ export default function ClickUpBrainSection() {
                         <span className="font-mono text-[10px] tracking-normal text-zinc-600">0{i + 1}</span>
                       </span>
                       <span
-                        className={`mt-1 block text-lg font-semibold tracking-tight transition-colors duration-500 sm:text-xl ${
-                          isActive ? 'text-white' : 'text-zinc-500 group-hover:text-zinc-300'
-                        }`}
+                        className={`mt-1 block text-lg font-semibold tracking-tight transition-colors duration-500 sm:text-xl ${isActive ? 'text-white' : 'text-zinc-500 group-hover:text-zinc-300'
+                          }`}
                       >
                         {f.title}
                       </span>
                       <span
-                        className={`grid transition-all duration-500 ease-out ${
-                          isActive ? 'mt-2 grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                        }`}
+                        className={`grid transition-all duration-500 ease-out ${isActive ? 'mt-2 grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                          }`}
                       >
                         <span className="overflow-hidden text-sm leading-relaxed text-white/60">{f.body}</span>
                       </span>
@@ -336,7 +333,7 @@ export default function ClickUpBrainSection() {
               <div className="animate-in fade-in slide-in-from-bottom-2 absolute inset-x-[12%] bottom-[26%] z-20 flex items-center justify-between rounded-full bg-[#0b1024]/90 px-4 py-2 text-xs text-teal-50 ring-1 ring-teal-400/30 backdrop-blur">
                 <span className="flex items-center gap-1.5 font-medium">
                   <Sparkles className="h-3.5 w-3.5 shrink-0 text-teal-300" />
-                  Synthesized answers across 24 commits &amp; 3 specs
+                  Synthesized answers across tasks, documents &amp; workspace updates
                 </span>
                 <button type="button" onClick={() => setKnowledgeActive(false)} className="ml-2 cursor-pointer text-zinc-400 hover:text-white" aria-label="Close">
                   &times;
@@ -350,14 +347,14 @@ export default function ClickUpBrainSection() {
             <div className="mb-5 flex items-center gap-3">
               <span className="flex items-center gap-1.5 rounded-full bg-white/[0.05] px-3.5 py-2 text-xs font-medium text-zinc-100 ring-1 ring-white/10">
                 <FileText className="h-4 w-4 text-sky-300" />
-                Feature Brief
+                Campaign Brief
               </span>
               <span className="relative h-px flex-1 overflow-hidden bg-white/10">
                 <span className="ai-dash absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-sky-300 to-transparent" />
               </span>
               <span className="flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-3.5 py-2 text-xs font-medium text-emerald-200 ring-1 ring-emerald-400/25">
                 <CheckCircle2 className="h-4 w-4 text-emerald-300" />
-                3 Sprints
+                3 Ad Sets
               </span>
             </div>
 
@@ -365,9 +362,8 @@ export default function ClickUpBrainSection() {
               {tickets.map((t, i) => (
                 <div
                   key={t.id}
-                  className={`flex items-center gap-3 rounded-full px-4 py-3 ring-1 backdrop-blur-sm transition-all duration-500 ${
-                    tasksGenerated ? 'bg-white/[0.05] opacity-100 ring-white/10' : 'bg-white/[0.02] opacity-60 ring-white/[0.05]'
-                  }`}
+                  className={`flex items-center gap-3 rounded-full px-4 py-3 ring-1 backdrop-blur-sm transition-all duration-500 ${tasksGenerated ? 'bg-white/[0.05] opacity-100 ring-white/10' : 'bg-white/[0.02] opacity-60 ring-white/[0.05]'
+                    }`}
                   style={{ transitionDelay: tasksGenerated ? `${i * 120}ms` : '0ms', marginLeft: `${i * 6}%`, marginRight: `${(2 - i) * 6}%` }}
                 >
                   {tasksGenerated ? (
@@ -375,7 +371,7 @@ export default function ClickUpBrainSection() {
                       <span className="font-mono text-[10px] text-zinc-500">{t.id}</span>
                       <span className="flex-1 truncate text-[13px] text-zinc-100">{t.title}</span>
                       <span className={`hidden rounded-full px-2 py-0.5 text-[10px] ring-1 sm:inline ${t.tagCls}`}>{t.tag}</span>
-                      <span className="font-mono text-[10px] text-zinc-400">{t.pts}pt</span>
+                      <span className="font-mono text-[10px] text-zinc-400">{t.pts}</span>
                     </>
                   ) : (
                     <>
@@ -397,7 +393,7 @@ export default function ClickUpBrainSection() {
             >
               <span className="ai-btn-shine pointer-events-none absolute inset-0" />
               <Sparkles className={`h-4 w-4 ${isSynthesizing ? 'animate-spin' : 'transition-transform group-hover/btn:rotate-12'}`} />
-              <span>{isSynthesizing ? 'Synthesizing sprint…' : tasksGenerated ? 'Tickets ready' : 'Synthesize Sprint Tickets'}</span>
+              <span>{isSynthesizing ? 'Synthesizing ad sets…' : tasksGenerated ? 'Ad sets ready' : 'Synthesize Ad Set Plan'}</span>
               {!isSynthesizing && <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5" />}
             </button>
           </div>
@@ -407,7 +403,7 @@ export default function ClickUpBrainSection() {
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-1.5 rounded-full bg-sky-400/10 px-3.5 py-1.5 text-xs font-medium text-sky-200 ring-1 ring-sky-400/25">
                 <TrendingUp className="h-4 w-4 text-sky-300" />
-                Velocity +28% WoW
+                Progress +28% WoW
               </span>
               <span className="flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-3.5 py-1.5 text-xs font-medium text-emerald-200 ring-1 ring-emerald-400/25">
                 <CheckCircle2 className="h-4 w-4 text-emerald-300" />
@@ -428,16 +424,16 @@ export default function ClickUpBrainSection() {
             <div className={`mt-6 space-y-2 text-[13px] text-zinc-300 transition-opacity duration-500 ${standupGenerated ? 'opacity-100' : 'opacity-40'}`}>
               <div className="flex items-center gap-2 text-sm font-semibold text-white">
                 <Sparkles className="h-4 w-4 text-indigo-300" />
-                Daily Standup Digest
+                Team Daily Update
                 <span className="ml-auto font-mono text-[10px] font-normal text-zinc-500">09:00 auto-run</span>
               </div>
               <p className="flex gap-2 leading-snug">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
-                <span><strong className="font-semibold text-white">Yesterday:</strong> 14 PRs merged across Auth, Multi-tenant DB &amp; Dark Theme.</span>
+                <span><strong className="font-semibold text-white">Yesterday:</strong> 14 tasks completed across Planning, Reviews &amp; Approvals.</span>
               </p>
               <p className="flex gap-2 leading-snug">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
-                <span><strong className="font-semibold text-white">Today:</strong> P95 latency stress tests &amp; staging sign-off.</span>
+                <span><strong className="font-semibold text-white">Today:</strong> Client review meetings &amp; final sign-off.</span>
               </p>
             </div>
 
@@ -448,7 +444,7 @@ export default function ClickUpBrainSection() {
               className="mx-auto mt-6 flex cursor-pointer items-center justify-center gap-2 rounded-full bg-white/[0.05] px-6 py-2.5 text-xs font-semibold text-white ring-1 ring-white/10 transition-all hover:bg-indigo-400/10 hover:shadow-[0_0_30px_-6px_rgba(99,102,241,0.7)] hover:ring-indigo-400/50 active:scale-[0.98]"
             >
               <Zap className="h-3.5 w-3.5 text-indigo-300" />
-              {standupGenerated ? 'Re-Sync Standup Digest' : 'Generate Instant CatchUp'}
+              {standupGenerated ? 'Refresh Daily Summary' : 'Generate Daily Summary'}
             </button>
           </div>
         </div>

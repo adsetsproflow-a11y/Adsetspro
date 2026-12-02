@@ -31,11 +31,14 @@ import {
   Loader2,
   ExternalLink,
   Link as LinkIcon,
+  MessageSquare,
+  ChevronDown,
 } from 'lucide-react';
 import { formatDate } from '@/lib/utils/dateFormat';
 import CenterLoader from '@/components/common/CenterLoader';
 import { getCachedData, setCachedData, invalidateCache } from '@/lib/cache/clientCache';
 import { notifyTaskLifecycleChange } from '@/lib/events/lifecycleEvents';
+import TaskCalendarView from '@/components/tasks/TaskCalendarView';
 
 interface TaskItem {
   id: string;
@@ -55,7 +58,87 @@ interface TaskItem {
   assignee_id: string | null;
   assignee_name: string;
   assignee_avatar: string | null;
+  comment_count?: number;
 }
+
+const KANBAN_COLUMNS = [
+  {
+    id: 'assigned',
+    title: 'To Do',
+    dotColor: 'bg-indigo-500',
+    targetStatus: 'assigned',
+    filter: (t: TaskItem) => t.status === 'assigned' || t.status === 'blocked' || t.status === 'cancelled',
+  },
+  {
+    id: 'in_progress',
+    title: 'In Progress',
+    dotColor: 'bg-sky-500',
+    targetStatus: 'in_progress',
+    filter: (t: TaskItem) => t.status === 'in_progress',
+  },
+  {
+    id: 'submitted_for_review',
+    title: 'In Review',
+    dotColor: 'bg-amber-500',
+    targetStatus: 'submitted_for_review',
+    filter: (t: TaskItem) => t.status === 'submitted_for_review' || t.status === 'revision_required',
+  },
+  {
+    id: 'approved',
+    title: 'Completed',
+    dotColor: 'bg-emerald-500',
+    targetStatus: 'approved',
+    filter: (t: TaskItem) => t.status === 'approved',
+  },
+];
+
+const getKanbanPriorityStyle = (priority: string) => {
+  switch (priority?.toLowerCase()) {
+    case 'low':
+      return 'bg-teal-50 dark:bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-200/80 dark:border-teal-500/30';
+    case 'med':
+    case 'medium':
+      return 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/30';
+    case 'high':
+      return 'bg-orange-50 dark:bg-orange-500/15 text-orange-700 dark:text-orange-300 border border-orange-200/80 dark:border-orange-500/30';
+    case 'urgent':
+      return 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-500/30';
+    default:
+      return 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 border border-slate-200 dark:border-zinc-700';
+  }
+};
+
+const displayPriority = (priority: string) => {
+  const p = priority?.toLowerCase();
+  if (p === 'medium') return 'Med';
+  if (p === 'low') return 'Low';
+  if (p === 'high') return 'High';
+  if (p === 'urgent') return 'Urgent';
+  return priority || 'Med';
+};
+
+const formatTaskDateRange = (startDate: string | null, dueDate: string | null) => {
+  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  if (!dueDate && !startDate) return null;
+  const due = dueDate ? new Date(dueDate) : null;
+  const start = startDate ? new Date(startDate) : null;
+
+  if (start && due && !isNaN(start.getTime()) && !isNaN(due.getTime())) {
+    if (start.getMonth() === due.getMonth() && start.getFullYear() === due.getFullYear()) {
+      if (start.getDate() === due.getDate()) {
+        return `${monthNames[due.getMonth()]} ${due.getDate()}`;
+      }
+      return `${monthNames[due.getMonth()]} ${start.getDate()} – ${due.getDate()}`;
+    } else {
+      return `${monthNames[start.getMonth()]} ${start.getDate()} – ${monthNames[due.getMonth()]} ${due.getDate()}`;
+    }
+  }
+  const single = due || start;
+  if (single && !isNaN(single.getTime())) {
+    return `${monthNames[single.getMonth()]} ${single.getDate()}`;
+  }
+  return null;
+};
 
 export default function WorkspaceTasksPage() {
   const params = useParams();
@@ -68,7 +151,10 @@ export default function WorkspaceTasksPage() {
   const [projects, setProjects] = useState<any[]>([]);
   const [employees, setEmployees] = useState<any[]>([]);
   const [userRole, setUserRole] = useState<string>('EMPLOYEE');
-  const [viewMode, setViewMode] = useState<'table' | 'cards'>('table');
+  const [viewMode, setViewMode] = useState<'cards' | 'table' | 'calendar'>('cards');
+  const [defaultStatusForModal, setDefaultStatusForModal] = useState<string>('assigned');
+  const [draggedTaskId, setDraggedTaskId] = useState<string | null>(null);
+  const [dragOverCol, setDragOverCol] = useState<string | null>(null);
 
   // Filters
   const [searchQuery, setSearchQuery] = useState('');
@@ -391,6 +477,35 @@ export default function WorkspaceTasksPage() {
     fetchTasks();
   };
 
+  const openCreateModalForStatus = (status: string) => {
+    setDefaultStatusForModal(status);
+    setIsModalOpen(true);
+  };
+
+  const handleQuickStatusChange = async (taskId: string, targetStatus: string) => {
+    const previousTasks = [...tasks];
+    setTasks((prev) =>
+      prev.map((t) => (t.id === taskId ? { ...t, status: targetStatus } : t))
+    );
+
+    try {
+      const res = await fetch(`/api/companies/${companySlug}/tasks/${taskId}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: targetStatus, note: `Status updated via Kanban Board` }),
+      });
+      if (!res.ok) {
+        const data = await res.json();
+        throw new Error(data.error || 'Failed to update status');
+      }
+      notifyTaskLifecycleChange(companySlug);
+    } catch (err: any) {
+      console.error('Failed to change status:', err);
+      setTasks(previousTasks);
+      alert(err.message || 'Failed to update task status');
+    }
+  };
+
   const handleCreateTask = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim()) {
@@ -427,6 +542,7 @@ export default function WorkspaceTasksPage() {
           assignee_id: assigneeId,
           reviewer_id: reviewerId || null,
           priority,
+          status: defaultStatusForModal || 'assigned',
           start_date: startDate || null,
           due_date: dueDate || null,
         }),
@@ -448,6 +564,7 @@ export default function WorkspaceTasksPage() {
       setAssigneeId('');
       setReviewerId('');
       setPriority('medium');
+      setDefaultStatusForModal('assigned');
       setStartDate('');
       setDueDate('');
       setIsModalOpen(false);
@@ -641,10 +758,10 @@ export default function WorkspaceTasksPage() {
               <CheckSquare className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
+              <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white">
                 Task Management Hub
               </h1>
-              <p className="text-xs text-zinc-400">
+              <p className="text-xs text-slate-500 dark:text-zinc-400">
                 Core deliverable tracking, lifecycle management, and departmental work queue.
               </p>
             </div>
@@ -652,15 +769,28 @@ export default function WorkspaceTasksPage() {
         </div>
 
         <div className="flex items-center flex-wrap gap-2.5">
-          {/* View Mode Switcher */}
-          <div className="flex items-center bg-zinc-900 p-1 rounded-xl border border-zinc-800">
+          {/* View Mode Switcher - Board First, Table Second, Calendar Third */}
+          <div className="flex items-center bg-slate-100 dark:bg-zinc-900 p-1 rounded-xl border border-slate-200 dark:border-zinc-800">
+            <button
+              type="button"
+              onClick={() => setViewMode('cards')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
+                viewMode === 'cards'
+                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white'
+              }`}
+              title="Kanban Board View"
+            >
+              <LayoutGrid className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Board</span>
+            </button>
             <button
               type="button"
               onClick={() => setViewMode('table')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
                 viewMode === 'table'
                   ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                  : 'text-zinc-400 hover:text-white'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white'
               }`}
               title="Table Spreadsheet View"
             >
@@ -669,23 +799,23 @@ export default function WorkspaceTasksPage() {
             </button>
             <button
               type="button"
-              onClick={() => setViewMode('cards')}
+              onClick={() => setViewMode('calendar')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
-                viewMode === 'cards'
+                viewMode === 'calendar'
                   ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                  : 'text-zinc-400 hover:text-white'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white'
               }`}
-              title="Card Grid View (Great for Mobile & Tablet)"
+              title="Calendar Timeline View"
             >
-              <LayoutGrid className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Cards</span>
+              <Calendar className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Calendar</span>
             </button>
           </div>
 
           <button
             onClick={() => fetchTasks(true)}
             disabled={isLoading}
-            className="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white transition-colors cursor-pointer"
+            className="p-2.5 rounded-xl bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
             title="Refresh Tasks"
           >
             <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
@@ -695,7 +825,7 @@ export default function WorkspaceTasksPage() {
             <button
               onClick={() => setIsClearAllModalOpen(true)}
               disabled={isDeleting}
-              className="px-3.5 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 hover:text-red-300 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3.5 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-500 dark:text-red-400 hover:text-red-600 dark:hover:text-red-300 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
               title="Clear all tasks for this company workspace"
             >
               <Trash2 className="w-4 h-4" />
@@ -705,7 +835,7 @@ export default function WorkspaceTasksPage() {
 
           {Boolean(userRole) && (
             <button
-              onClick={() => setIsModalOpen(true)}
+              onClick={() => openCreateModalForStatus('assigned')}
               className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-indigo-600 hover:from-indigo-400 hover:to-indigo-500 text-white text-xs font-bold inline-flex items-center gap-2 shadow-lg shadow-indigo-600/25 transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" />
@@ -717,59 +847,59 @@ export default function WorkspaceTasksPage() {
 
       {/* KPI Cards Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800/80 space-y-1.5 shadow-lg">
-          <span className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">
+        <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900/60 border border-slate-200/90 dark:border-zinc-800/80 space-y-1.5 shadow-sm dark:shadow-lg">
+          <span className="text-[11px] font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider">
             Total Deliverables
           </span>
           <div className="flex items-baseline justify-between">
-            <span className="text-2xl font-black text-white">{totalTasks}</span>
-            <CheckSquare className="w-4 h-4 text-zinc-500" />
+            <span className="text-2xl font-black text-slate-900 dark:text-white">{totalTasks}</span>
+            <CheckSquare className="w-4 h-4 text-slate-400 dark:text-zinc-500" />
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-zinc-900/60 border border-sky-500/20 space-y-1.5 shadow-lg">
-          <span className="text-[11px] font-semibold text-sky-400 uppercase tracking-wider">
+        <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900/60 border border-sky-300/80 dark:border-sky-500/20 space-y-1.5 shadow-sm dark:shadow-lg">
+          <span className="text-[11px] font-semibold text-sky-600 dark:text-sky-400 uppercase tracking-wider">
             In Progress
           </span>
           <div className="flex items-baseline justify-between">
-            <span className="text-2xl font-black text-white">{inProgressCount}</span>
-            <Clock className="w-4 h-4 text-sky-400" />
+            <span className="text-2xl font-black text-slate-900 dark:text-white">{inProgressCount}</span>
+            <Clock className="w-4 h-4 text-sky-500 dark:text-sky-400" />
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-zinc-900/60 border border-amber-500/20 space-y-1.5 shadow-lg">
-          <span className="text-[11px] font-semibold text-amber-400 uppercase tracking-wider">
+        <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900/60 border border-amber-300/80 dark:border-amber-500/20 space-y-1.5 shadow-sm dark:shadow-lg">
+          <span className="text-[11px] font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
             Awaiting Review
           </span>
           <div className="flex items-baseline justify-between">
-            <span className="text-2xl font-black text-white">{reviewCount}</span>
-            <AlertCircle className="w-4 h-4 text-amber-400" />
+            <span className="text-2xl font-black text-slate-900 dark:text-white">{reviewCount}</span>
+            <AlertCircle className="w-4 h-4 text-amber-500 dark:text-amber-400" />
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-zinc-900/60 border border-emerald-500/20 space-y-1.5 shadow-lg">
-          <span className="text-[11px] font-semibold text-emerald-400 uppercase tracking-wider">
+        <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900/60 border border-emerald-300/80 dark:border-emerald-500/20 space-y-1.5 shadow-sm dark:shadow-lg">
+          <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
             Approved & Done
           </span>
           <div className="flex items-baseline justify-between">
-            <span className="text-2xl font-black text-white">{approvedCount}</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <span className="text-2xl font-black text-slate-900 dark:text-white">{approvedCount}</span>
+            <CheckCircle2 className="w-4 h-4 text-emerald-500 dark:text-emerald-400" />
           </div>
         </div>
       </div>
 
       {/* Multi-Dimensional Filters Bar */}
-      <div className="p-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/80 space-y-3 shadow-lg">
+      <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900/40 border border-slate-200/90 dark:border-zinc-800/80 space-y-3 shadow-sm dark:shadow-lg">
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
           {/* Search Bar */}
           <form onSubmit={handleSearchSubmit} className="relative flex-1">
-            <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-slate-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search tasks by title..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-8 py-2 rounded-xl bg-zinc-950/80 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500 transition-colors"
+              className="w-full pl-9 pr-8 py-2 rounded-xl bg-slate-50 dark:bg-zinc-950/80 border border-slate-200 dark:border-zinc-800 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none focus:border-indigo-500 transition-colors"
             />
             {searchQuery && (
               <button
@@ -778,7 +908,7 @@ export default function WorkspaceTasksPage() {
                   setSearchQuery('');
                   setPage(1);
                 }}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:text-zinc-500 dark:hover:text-white"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -817,7 +947,7 @@ export default function WorkspaceTasksPage() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-1">
           {/* Status */}
           <div className="space-y-1">
-            <label className="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider block">
+            <label className="text-[10px] font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider block">
               Status
             </label>
             <select
@@ -826,7 +956,7 @@ export default function WorkspaceTasksPage() {
                 setStatusFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-300 focus:outline-none focus:border-indigo-500 cursor-pointer"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs text-slate-800 dark:text-zinc-300 focus:outline-none focus:border-indigo-500 cursor-pointer"
             >
               <option value="all">All Statuses</option>
               <option value="assigned">Assigned</option>
@@ -841,7 +971,7 @@ export default function WorkspaceTasksPage() {
 
           {/* Priority */}
           <div className="space-y-1">
-            <label className="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider block">
+            <label className="text-[10px] font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider block">
               Priority
             </label>
             <select
@@ -850,7 +980,7 @@ export default function WorkspaceTasksPage() {
                 setPriorityFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-300 focus:outline-none focus:border-indigo-500 cursor-pointer"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs text-slate-800 dark:text-zinc-300 focus:outline-none focus:border-indigo-500 cursor-pointer"
             >
               <option value="all">All Priorities</option>
               <option value="urgent">Urgent</option>
@@ -862,7 +992,7 @@ export default function WorkspaceTasksPage() {
 
           {/* Department */}
           <div className="space-y-1">
-            <label className="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider block">
+            <label className="text-[10px] font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider block">
               Department
             </label>
             <select
@@ -871,7 +1001,7 @@ export default function WorkspaceTasksPage() {
                 setDeptFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-300 focus:outline-none focus:border-indigo-500 cursor-pointer truncate"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs text-slate-800 dark:text-zinc-300 focus:outline-none focus:border-indigo-500 cursor-pointer truncate"
             >
               <option value="all">All Departments</option>
               {departments.map((d) => (
@@ -884,7 +1014,7 @@ export default function WorkspaceTasksPage() {
 
           {/* Assignee */}
           <div className="space-y-1">
-            <label className="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider block">
+            <label className="text-[10px] font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider block">
               Assignee
             </label>
             <select
@@ -893,7 +1023,7 @@ export default function WorkspaceTasksPage() {
                 setAssigneeFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-300 focus:outline-none focus:border-indigo-500 cursor-pointer truncate"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs text-slate-800 dark:text-zinc-300 focus:outline-none focus:border-indigo-500 cursor-pointer truncate"
             >
               <option value="all">All Assignees</option>
               {employees.map((emp) => (
@@ -906,7 +1036,7 @@ export default function WorkspaceTasksPage() {
 
           {/* Project */}
           <div className="space-y-1">
-            <label className="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider block">
+            <label className="text-[10px] font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider block">
               Project
             </label>
             <select
@@ -915,7 +1045,7 @@ export default function WorkspaceTasksPage() {
                 setProjFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-300 focus:outline-none focus:border-indigo-500 cursor-pointer truncate"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs text-slate-800 dark:text-zinc-300 focus:outline-none focus:border-indigo-500 cursor-pointer truncate"
             >
               <option value="all">All Projects</option>
               {projects.map((p) => (
@@ -928,7 +1058,7 @@ export default function WorkspaceTasksPage() {
 
           {/* Due Date Filter */}
           <div className="space-y-1">
-            <label className="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider block">
+            <label className="text-[10px] font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider block">
               Deadline Filter
             </label>
             <div className="relative">
@@ -939,7 +1069,7 @@ export default function WorkspaceTasksPage() {
                   setEndDateFilter(e.target.value);
                   setPage(1);
                 }}
-                className="w-full px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-100 [color-scheme:dark] focus:outline-none focus:border-indigo-500 cursor-pointer"
+                className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs text-slate-800 dark:text-zinc-100 focus:outline-none focus:border-indigo-500 cursor-pointer"
               />
               {endDateFilter && (
                 <button
@@ -948,7 +1078,7 @@ export default function WorkspaceTasksPage() {
                     setEndDateFilter('');
                     setPage(1);
                   }}
-                  className="absolute right-7 top-1/2 -translate-y-1/2 p-0.5 text-zinc-400 hover:text-white"
+                  className="absolute right-7 top-1/2 -translate-y-1/2 p-0.5 text-slate-400 hover:text-slate-600 dark:text-zinc-400 dark:hover:text-white"
                   title="Clear deadline filter"
                 >
                   <X className="w-3 h-3" />
@@ -959,13 +1089,24 @@ export default function WorkspaceTasksPage() {
         </div>
       </div>
 
-      {/* Tasks View: Table View or Cards View */}
-      {viewMode === 'table' ? (
+      {/* Tasks View: Calendar View, Table View, or Cards View */}
+      {viewMode === 'calendar' ? (
+        <TaskCalendarView
+          tasks={tasks}
+          onTaskClick={(t) => router.push(`/c/${companySlug}/tasks/${t.id}`)}
+          onCreateTask={(dateStr) => {
+            setStartDate(dateStr);
+            setDueDate(dateStr);
+            setIsModalOpen(true);
+          }}
+          canCreateTask={Boolean(userRole)}
+        />
+      ) : viewMode === 'table' ? (
         /* TABLE VIEW */
-        <div className="bg-zinc-900/50 border border-zinc-800/80 rounded-2xl overflow-hidden shadow-xl">
+        <div className="bg-white dark:bg-zinc-900/50 border border-slate-200/90 dark:border-zinc-800/80 rounded-2xl overflow-hidden shadow-sm dark:shadow-xl">
           <div ref={tableContainerRef} className="overflow-x-auto scroll-smooth">
             <table className="w-full text-left text-xs min-w-[920px]">
-              <thead className="bg-zinc-950 border-b border-zinc-800 text-zinc-400 uppercase tracking-wider font-semibold text-[11px]">
+              <thead className="bg-slate-100/90 dark:bg-zinc-950 border-b border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 uppercase tracking-wider font-semibold text-[11px]">
                 <tr>
                   <th className="px-4 py-3.5 w-[280px]">
                     <div className="flex items-center gap-2.5">
@@ -973,11 +1114,11 @@ export default function WorkspaceTasksPage() {
                         type="checkbox"
                         checked={tasks.length > 0 && selectedTaskIds.length === tasks.length}
                         onChange={handleSelectAll}
-                        className="w-4 h-4 rounded border-zinc-700 bg-zinc-900 text-indigo-600 focus:ring-0 focus:ring-offset-0 cursor-pointer"
+                        className="w-4 h-4 rounded border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-indigo-600 focus:ring-0 focus:ring-offset-0 cursor-pointer"
                         title={selectedTaskIds.length === tasks.length ? 'Deselect all' : 'Select all'}
                       />
-                      <CheckSquare className="w-4 h-4 text-indigo-400 shrink-0" />
-                      <span className="text-white font-bold tracking-wider">Task Title & Brief</span>
+                      <CheckSquare className="w-4 h-4 text-indigo-500 dark:text-indigo-400 shrink-0" />
+                      <span className="text-slate-900 dark:text-white font-bold tracking-wider">Task Title & Brief</span>
                     </div>
                   </th>
                   <th className="px-4 py-3.5 whitespace-nowrap min-w-[130px]">Assignee</th>
@@ -1188,130 +1329,213 @@ export default function WorkspaceTasksPage() {
           )}
         </div>
       ) : (
-        /* CARDS VIEW (Responsive grid for mobile, tablet, and visual scanning) */
+        /* KANBAN BOARD VIEW (Box-style cards matching reference in Light & Dark modes) */
         <div className="space-y-4">
-          {isLoading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-              {[...Array(6)].map((_, i) => (
-                <div key={i} className="p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800/80 space-y-3 animate-pulse">
-                  <div className="h-4 bg-zinc-800 rounded w-1/3" />
-                  <div className="h-5 bg-zinc-800 rounded w-3/4" />
-                  <div className="h-4 bg-zinc-800 rounded w-1/2" />
-                  <div className="pt-2 border-t border-zinc-800 flex justify-between">
-                    <div className="h-6 bg-zinc-800 rounded w-20" />
-                    <div className="h-6 bg-zinc-800 rounded w-20" />
-                  </div>
+          {isLoading && tasks.length === 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {[...Array(4)].map((_, i) => (
+                <div key={i} className="p-4 rounded-2xl bg-slate-100/80 dark:bg-zinc-900/40 border border-slate-200 dark:border-zinc-800 space-y-3 animate-pulse">
+                  <div className="h-5 bg-slate-200 dark:bg-zinc-800 rounded w-1/2" />
+                  <div className="h-24 bg-white dark:bg-zinc-900 rounded-xl" />
+                  <div className="h-24 bg-white dark:bg-zinc-900 rounded-xl" />
                 </div>
               ))}
-            </div>
-          ) : tasks.length === 0 ? (
-            <div className="p-12 text-center text-zinc-500 space-y-3 bg-zinc-900/40 border border-zinc-800 rounded-2xl">
-              <CheckSquare className="w-10 h-10 mx-auto text-zinc-600" />
-              <p className="text-sm text-zinc-300 font-bold">No deliverables found</p>
-              <p className="text-xs text-zinc-500">Create your first task or change your filter criteria.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
-              {tasks.map((task) => (
-                <div
-                  key={task.id}
-                  onClick={() => router.push(`/c/${companySlug}/tasks/${task.id}`)}
-                  className="p-4 sm:p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800/80 hover:border-zinc-700 space-y-3.5 transition-all cursor-pointer shadow-lg hover:shadow-indigo-500/5 group"
-                >
-                  {/* Top Bar: Select + ID + Badges */}
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="checkbox"
-                        checked={selectedTaskIds.includes(task.id)}
-                        onClick={(e) => e.stopPropagation()}
-                        onChange={() => handleToggleSelect(task.id)}
-                        className="w-4 h-4 rounded border-zinc-700 bg-zinc-900 text-indigo-600 focus:ring-0 cursor-pointer"
-                      />
-                      <span className="text-[10px] font-mono font-bold text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded-md border border-indigo-500/20">
-                        #{task.id.slice(0, 8)}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-1.5 flex-wrap justify-end">
-                      {renderPriorityBadge(task.priority)}
-                      {renderStatusBadge(task.status)}
-                    </div>
-                  </div>
-
-                  {/* Title & Description */}
-                  <div className="space-y-1">
-                    <h3 className="font-bold text-sm text-white group-hover:text-indigo-400 transition-colors line-clamp-1">
-                      {task.title}
-                    </h3>
-                    {task.description && (
-                      <p className="text-xs text-zinc-400 line-clamp-2 leading-relaxed font-sans">
-                        {task.description}
-                      </p>
-                    )}
-                    {task.task_url && (
-                      <div className="pt-1">
-                        <a
-                          href={task.task_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-xs text-indigo-300 hover:text-white font-medium transition-colors cursor-pointer"
-                          title={`Open link: ${task.task_url}`}
-                        >
-                          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                          <span className="truncate max-w-[200px]">Resource Link</span>
-                        </a>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
+              {KANBAN_COLUMNS.map((col) => {
+                const colTasks = tasks.filter(col.filter);
+                return (
+                  <div
+                    key={col.id}
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      setDragOverCol(col.id);
+                    }}
+                    onDragLeave={() => {
+                      if (dragOverCol === col.id) setDragOverCol(null);
+                    }}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      const taskId = e.dataTransfer.getData('text/plain') || draggedTaskId;
+                      setDragOverCol(null);
+                      if (taskId) {
+                        handleQuickStatusChange(taskId, col.targetStatus);
+                      }
+                    }}
+                    className={`rounded-2xl p-3 flex flex-col min-h-[520px] transition-all space-y-3 ${
+                      dragOverCol === col.id
+                        ? 'bg-indigo-50/90 dark:bg-indigo-950/20 border-2 border-dashed border-indigo-500 shadow-md'
+                        : 'bg-slate-100/80 dark:bg-zinc-900/40 border border-slate-200/90 dark:border-zinc-800/80'
+                    }`}
+                  >
+                    {/* Column Header matching reference (e.g. In Progress ⌵, +) */}
+                    <div className="flex items-center justify-between px-1 pt-1">
+                      <div className="flex items-center gap-1.5">
+                        <span className={`w-2 h-2 rounded-full ${col.dotColor}`} />
+                        <h3 className="font-bold text-sm text-slate-800 dark:text-zinc-200 flex items-center gap-1">
+                          <span>{col.title}</span>
+                          <ChevronDown className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500" />
+                        </h3>
+                        <span className="ml-1 text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-700 dark:bg-zinc-800 dark:text-zinc-300">
+                          {colTasks.length}
+                        </span>
                       </div>
-                    )}
-                  </div>
-
-                  {/* Context: Department & Project */}
-                  <div className="flex items-center gap-2 flex-wrap text-[11px] text-zinc-400">
-                    <span className="inline-flex items-center gap-1.5 bg-zinc-950/80 px-2.5 py-1 rounded-lg border border-zinc-800 text-zinc-300">
-                      <Building className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
-                      <span className="truncate max-w-[120px]">{task.department_name}</span>
-                    </span>
-                    {task.project_name && (
-                      <span className="inline-flex items-center gap-1.5 bg-zinc-950/80 px-2.5 py-1 rounded-lg border border-zinc-800 text-zinc-300">
-                        <Briefcase className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-                        <span className="truncate max-w-[130px]">{task.project_name}</span>
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Footer: Assignee, Due Date & Actions */}
-                  <div className="pt-2.5 border-t border-zinc-800/80 flex items-center justify-between gap-2 flex-wrap">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <div className="w-6 h-6 rounded-full bg-indigo-500/20 text-indigo-300 font-bold flex items-center justify-center text-[10px] shrink-0 border border-indigo-500/30">
-                        {task.assignee_name.slice(0, 1)}
-                      </div>
-                      <span className="text-xs text-zinc-300 truncate font-medium">{task.assignee_name}</span>
+                      <button
+                        type="button"
+                        onClick={() => openCreateModalForStatus(col.targetStatus)}
+                        className="w-6 h-6 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-200/80 dark:text-zinc-500 dark:hover:text-zinc-200 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                        title={`Add new task to ${col.title}`}
+                      >
+                        <Plus className="w-4 h-4" />
+                      </button>
                     </div>
 
-                    <div className="flex items-center gap-2">
-                      {renderDateBadge(task.due_date)}
-                      <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
-                        <Link
-                          href={`/c/${companySlug}/tasks/${task.id}`}
-                          prefetch={false}
-                          className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white transition-colors"
-                          title="View deliverable"
-                        >
-                          <ChevronRight className="w-4 h-4" />
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={() => setTaskToDelete(task)}
-                          className="p-1.5 rounded-lg bg-zinc-800 hover:bg-red-500/20 text-zinc-400 hover:text-red-400 transition-colors"
-                          title="Delete task"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
+                    {/* Column Quick + Button Slot (directly below header, matching reference screenshot) */}
+                    <button
+                      type="button"
+                      onClick={() => openCreateModalForStatus(col.targetStatus)}
+                      className="w-full py-1.5 rounded-xl border border-dashed border-slate-300/90 hover:border-indigo-500/70 bg-white/60 hover:bg-white text-slate-400 hover:text-indigo-600 dark:border-zinc-800 dark:hover:border-indigo-500/70 dark:bg-zinc-900/30 dark:hover:bg-zinc-900 dark:text-zinc-500 dark:hover:text-indigo-400 flex items-center justify-center transition-all cursor-pointer group shadow-[0_1px_2px_rgba(0,0,0,0.02)]"
+                      title={`Create task in ${col.title}`}
+                    >
+                      <Plus className="w-4 h-4 text-slate-400 group-hover:text-indigo-600 dark:text-zinc-500 dark:group-hover:text-indigo-400 transition-colors" />
+                    </button>
+
+                    {/* Cards Container */}
+                    <div className="space-y-2.5 flex-1 overflow-y-auto">
+                      {colTasks.length === 0 ? (
+                        <div className="py-10 text-center text-slate-400 dark:text-zinc-600 border border-dashed border-slate-200/80 dark:border-zinc-800/60 rounded-xl p-4">
+                          <p className="text-xs font-medium">No tasks in {col.title}</p>
+                          <p className="text-[11px] mt-0.5 opacity-70">Drag a task here or click + above</p>
+                        </div>
+                      ) : (
+                        colTasks.map((task) => {
+                          const dateRangeText = formatTaskDateRange(task.start_date, task.due_date);
+                          const isApproved = col.id === 'approved' || task.status === 'approved';
+
+                          return (
+                            <div
+                              key={task.id}
+                              draggable
+                              onDragStart={(e) => {
+                                e.dataTransfer.setData('text/plain', task.id);
+                                setDraggedTaskId(task.id);
+                              }}
+                              onDragEnd={() => {
+                                setDraggedTaskId(null);
+                                setDragOverCol(null);
+                              }}
+                              onClick={() => router.push(`/c/${companySlug}/tasks/${task.id}`)}
+                              className={`p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800/90 hover:border-slate-300 dark:hover:border-zinc-700 shadow-sm hover:shadow-md transition-all cursor-pointer space-y-2.5 group ${
+                                draggedTaskId === task.id ? 'opacity-40 scale-95' : ''
+                              }`}
+                            >
+                              {/* Top Row: Title (with green checkmark in Completed) + Quick Status Action */}
+                              <div className="flex items-start justify-between gap-2">
+                                <div className="flex items-start gap-1.5 min-w-0 flex-1">
+                                  {isApproved && (
+                                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                                  )}
+                                  <h4
+                                    className={`text-xs sm:text-sm font-semibold leading-snug line-clamp-2 ${
+                                      isApproved
+                                        ? 'text-slate-500 dark:text-zinc-400 line-through decoration-slate-300 dark:decoration-zinc-700'
+                                        : 'text-slate-900 dark:text-zinc-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors'
+                                    }`}
+                                  >
+                                    {task.title}
+                                  </h4>
+                                </div>
+
+                                {/* Quick Move Select */}
+                                <div onClick={(e) => e.stopPropagation()} className="relative shrink-0">
+                                  <select
+                                    value={col.id}
+                                    onChange={(e) => handleQuickStatusChange(task.id, e.target.value)}
+                                    aria-label="Move task status"
+                                    className="text-[10px] font-medium bg-slate-100 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-slate-600 dark:text-zinc-400 rounded px-1.5 py-0.5 cursor-pointer focus:outline-none focus:ring-1 focus:ring-indigo-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                                    title="Move status"
+                                  >
+                                    <option value="assigned">To Do</option>
+                                    <option value="in_progress">In Progress</option>
+                                    <option value="submitted_for_review">In Review</option>
+                                    <option value="approved">Completed</option>
+                                  </select>
+                                </div>
+                              </div>
+
+                              {/* Task Resource Link if present */}
+                              {task.task_url && (
+                                <div onClick={(e) => e.stopPropagation()}>
+                                  <a
+                                    href={task.task_url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1 text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline"
+                                    title={`Open link: ${task.task_url}`}
+                                  >
+                                    <ExternalLink className="w-3 h-3 shrink-0" />
+                                    <span className="truncate max-w-[170px]">Resource Link</span>
+                                  </a>
+                                </div>
+                              )}
+
+                              {/* Bottom Row matching reference: Assignee & Date on Left, Comments & Priority on Right */}
+                              <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-100 dark:border-zinc-800/60">
+                                {/* Assignee & Date */}
+                                <div className="flex items-center gap-1.5 min-w-0">
+                                  {task.assignee_avatar ? (
+                                    <img
+                                      src={task.assignee_avatar}
+                                      alt={task.assignee_name}
+                                      className="w-5 h-5 rounded-full object-cover border border-slate-200 dark:border-zinc-700 shrink-0"
+                                    />
+                                  ) : (
+                                    <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-indigo-500 to-sky-400 text-white font-bold text-[9px] flex items-center justify-center shrink-0 shadow-sm">
+                                      {(task.assignee_name || 'U').slice(0, 1).toUpperCase()}
+                                    </div>
+                                  )}
+
+                                  {dateRangeText ? (
+                                    <span className="text-[11px] text-slate-600 dark:text-zinc-400 font-medium whitespace-nowrap">
+                                      {dateRangeText}
+                                    </span>
+                                  ) : (
+                                    <span className="text-[11px] text-slate-400 dark:text-zinc-500 whitespace-nowrap truncate max-w-[90px]">
+                                      {task.assignee_name || 'Unassigned'}
+                                    </span>
+                                  )}
+                                </div>
+
+                                {/* Comments Count + Priority Pill */}
+                                <div className="flex items-center gap-2 shrink-0">
+                                  {Boolean(task.comment_count && task.comment_count > 0) && (
+                                    <span
+                                      className="inline-flex items-center gap-1 text-[11px] text-slate-500 dark:text-zinc-400 font-medium"
+                                      title={`${task.comment_count} comments`}
+                                    >
+                                      <span className="font-mono">{task.comment_count}</span>
+                                      <MessageSquare className="w-3 h-3 text-slate-400 dark:text-zinc-500" />
+                                    </span>
+                                  )}
+
+                                  <span
+                                    className={`px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide ${getKanbanPriorityStyle(
+                                      task.priority
+                                    )}`}
+                                  >
+                                    {displayPriority(task.priority)}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })
+                      )}
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
 
@@ -1572,8 +1796,8 @@ export default function WorkspaceTasksPage() {
                 </div>
               </div>
 
-              {/* Priority, Start Date, Due Date Row */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {/* Priority, Status, Start Date, Due Date Row */}
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-zinc-300">Priority</label>
                   <select
@@ -1585,6 +1809,20 @@ export default function WorkspaceTasksPage() {
                     <option value="medium">Medium</option>
                     <option value="high">High</option>
                     <option value="urgent">Urgent</option>
+                  </select>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-zinc-300">Stage / Status</label>
+                  <select
+                    value={defaultStatusForModal}
+                    onChange={(e) => setDefaultStatusForModal(e.target.value)}
+                    className="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white focus:outline-none focus:border-indigo-500 cursor-pointer"
+                  >
+                    <option value="assigned">To Do (Assigned)</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="submitted_for_review">In Review</option>
+                    <option value="approved">Completed</option>
                   </select>
                 </div>
 
