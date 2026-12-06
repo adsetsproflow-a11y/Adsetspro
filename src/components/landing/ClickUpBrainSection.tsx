@@ -37,31 +37,31 @@ const FEATURES: {
   body: string;
   icon: React.ComponentType<{ className?: string }>;
 }[] = [
-  {
-    key: 'knowledge',
-    accent: 'cyan',
-    eyebrow: 'Workspace',
-    title: 'Intelligent Project Workspace',
-    body: 'Manage project tasks, team conversations, project updates, and workflow insights seamlessly in one centralized workspace.',
-    icon: Network,
-  },
-  {
-    key: 'planning',
-    accent: 'violet',
-    eyebrow: 'Campaign Planning',
-    title: 'Automated Ad Set Breakdown',
-    body: 'Turn complex campaign briefs and client goals into structured ad sets with audiences, budgets, creative variants, and KPI targets, ready to launch.',
-    icon: ListChecks,
-  },
-  {
-    key: 'telemetry',
-    accent: 'pink',
-    eyebrow: 'Work Tracking',
-    title: 'Real-Time Work Tracking',
-    body: 'Track every task, owner, and deadline from kickoff to delivery, with live progress updates so your entire team stays aligned without status meetings.',
-    icon: Activity,
-  },
-];
+    {
+      key: 'knowledge',
+      accent: 'cyan',
+      eyebrow: 'Workspace',
+      title: 'Intelligent Project Workspace',
+      body: 'Manage project tasks, team conversations, project updates, and workflow insights seamlessly in one centralized workspace.',
+      icon: Network,
+    },
+    {
+      key: 'planning',
+      accent: 'violet',
+      eyebrow: 'Campaign Planning',
+      title: 'Automated Ad Set Breakdown',
+      body: 'Turn complex campaign briefs and client goals into structured ad sets with audiences, budgets, creative variants, and KPI targets, ready to launch.',
+      icon: ListChecks,
+    },
+    {
+      key: 'telemetry',
+      accent: 'pink',
+      eyebrow: 'Work Tracking',
+      title: 'Real-Time Work Tracking',
+      body: 'Track every task, owner, and deadline from kickoff to delivery, with live progress updates so your entire team stays aligned without status meetings.',
+      icon: Activity,
+    },
+  ];
 
 const ACCENT = {
   cyan: { rgb: '45,212,191', text: 'text-teal-300', bar: 'from-teal-300 to-sky-400' },
@@ -169,7 +169,7 @@ export default function ClickUpBrainSection() {
           </span>
         </div>
 
-        <h2 className="text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+        <h2 className="text-2xl min-[380px]:text-3xl font-bold leading-[1.1] sm:leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
           Accelerate Your Workflow{' '}
           <span className="ai-shimmer-text bg-gradient-to-r from-teal-300 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
             10x

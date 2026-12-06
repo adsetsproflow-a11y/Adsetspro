@@ -258,7 +258,7 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    placeholder="e.g. Alex Johnson"
+                    placeholder="Enter your name"
                     className="w-full pl-8 pr-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500 transition-colors"
                   />
                 </div>
@@ -276,7 +276,7 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="alex@company.com"
+                    placeholder="Enter your email"
                     className="w-full pl-8 pr-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500 transition-colors"
                   />
                 </div>
@@ -298,7 +298,7 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
                       const digits = e.target.value.replace(/\D/g, '').slice(0, 10);
                       setPhone(digits);
                     }}
-                    placeholder="9876543210 (10 digits)"
+                    placeholder="Enter your phone number (10 digits)"
                     className="w-full pl-8 pr-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500 transition-colors"
                   />
                 </div>
@@ -315,7 +315,7 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
                     type="text"
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
-                    placeholder="e.g. Acme Media Corp"
+                    placeholder="Enter your company name"
                     className="w-full pl-8 pr-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500 transition-colors"
                   />
                 </div>

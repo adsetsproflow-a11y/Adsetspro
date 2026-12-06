@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import './globals.css';
 import { ThemeProvider } from '@/lib/theme/ThemeContext';
+import FloatingWhatsAppButton from '@/components/common/FloatingWhatsAppButton';
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://adsetsproflow.com'),
@@ -35,9 +37,15 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               try {
-                const isHomePage = window.location.pathname === '/';
-                if (isHomePage) {
-                  // Home page is strictly locked to dark mode
+                const path = window.location.pathname;
+                const isDarkOnlyPublicPage =
+                  path === '/' ||
+                  path === '/pricing' ||
+                  path === '/blog' ||
+                  path.startsWith('/blog/') ||
+                  path === '/contact';
+                if (isDarkOnlyPublicPage) {
+                  // Public landing, pricing, blog, and contact pages are strictly locked to dark mode
                   document.documentElement.classList.add('dark');
                   document.documentElement.classList.remove('light');
                   document.documentElement.setAttribute('data-theme', 'dark');
@@ -68,7 +76,25 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-slate-50 dark:bg-[#070b14] text-slate-900 dark:text-zinc-100 transition-colors duration-200">
         <ThemeProvider>
           {children}
+          <FloatingWhatsAppButton />
         </ThemeProvider>
+        <Script
+          id="gtm-w2psqmlj"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-W2PSQMLJ"
+          strategy="afterInteractive"
+        />
+        <Script
+          id="gtm-5xgphbmh"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-5XGPHBMH"
+          strategy="afterInteractive"
+        />
+        <Script id="gtag-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
       </body>
     </html>
   );

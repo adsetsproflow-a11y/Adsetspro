@@ -256,7 +256,7 @@ export default function AiInteractiveFeaturesShowcase() {
       />
 
       {/* Main Container (gradient hairline border) */}
-      <div className="fx-frame relative rounded-3xl shadow-2xl p-6 sm:p-8 lg:p-10 overflow-hidden">
+      <div className="fx-frame relative rounded-2xl sm:rounded-3xl shadow-2xl p-2.5 min-[500px]:p-5 sm:p-8 lg:p-10 overflow-hidden">
         {/* Subtle grid background inside card */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
 
@@ -385,7 +385,7 @@ export default function AiInteractiveFeaturesShowcase() {
             </div>
 
             {/* Playback controls */}
-            <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between gap-3 text-xs text-zinc-400 px-1">
+            <div className="pt-3 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 text-xs text-zinc-400 px-1">
               <button
                 type="button"
                 onClick={toggleAutoplay}
@@ -466,7 +466,7 @@ export default function AiInteractiveFeaturesShowcase() {
             onFocusCapture={(e) => setFocused(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)}
             onBlurCapture={() => setFocused(false)}
           >
-            <div className="fx-panel w-full rounded-2xl p-5 sm:p-7 shadow-2xl relative overflow-hidden min-h-[460px] flex flex-col justify-between">
+            <div className="fx-panel w-full rounded-xl sm:rounded-2xl p-2 min-[500px]:p-4 sm:p-7 shadow-2xl relative overflow-hidden min-h-0 lg:min-h-[460px] flex flex-col justify-between">
               {/* Subtle Ambient Backing Glow specific to current tab */}
               <div
                 className="absolute top-0 right-0 w-64 h-64 rounded-full blur-3xl pointer-events-none opacity-20"
@@ -474,21 +474,21 @@ export default function AiInteractiveFeaturesShowcase() {
               />
 
               {/* Dynamic Feature Image Display */}
-              <div className="relative w-full flex-1 flex items-center justify-center py-2 overflow-hidden fx-panel-in">
+              <div className="relative w-full flex-1 flex items-center justify-center py-0.5 sm:py-2 overflow-hidden fx-panel-in">
                 <img
                   key={tabs[activeTab].id}
                   src={tabs[activeTab].image}
                   alt={tabs[activeTab].title}
-                  className="w-full h-auto max-h-[490px] object-contain rounded-xl shadow-2xl transition-all duration-500 hover:scale-[1.01]"
+                  className="w-full h-auto max-h-none sm:max-h-[490px] object-contain rounded-lg sm:rounded-xl shadow-2xl transition-all duration-500 hover:scale-[1.01]"
                 />
               </div>
 
               {/* Bottom Card Footer with Direct Workspace CTA */}
-              <div className="pt-4 mt-4 border-t border-white/[0.08] flex items-center justify-between text-xs">
+              <div className="pt-3 sm:pt-4 mt-3 sm:mt-4 border-t border-white/[0.08] flex flex-col min-[500px]:flex-row items-start min-[500px]:items-center justify-between gap-2 text-xs">
                 <span className="text-[11px] text-zinc-400">
                   Real-time preview powered by Adsetspro Flow OS
                 </span>
-                <span className="text-xs font-bold text-cyan-400 flex items-center gap-1 hover:gap-2 transition-all cursor-pointer">
+                <span className="text-xs font-bold text-cyan-400 flex items-center gap-1 hover:gap-2 transition-all cursor-pointer shrink-0">
                   <span>Explore in Workspace</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>

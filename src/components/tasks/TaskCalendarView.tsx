@@ -8,13 +8,8 @@ import {
   Clock,
   Plus,
   User,
-  AlertTriangle,
-  CheckCircle2,
-  AlertCircle,
   Briefcase,
-  Layers,
   ArrowRight,
-  ExternalLink,
 } from 'lucide-react';
 import { formatDate } from '@/lib/utils/dateFormat';
 
@@ -277,7 +272,7 @@ export default function TaskCalendarView({
       }>
     > = [];
 
-    let curr = new Date(startDate);
+    const curr = new Date(startDate);
     for (let w = 0; w < 6; w++) {
       const weekDays = [];
       for (let d = 0; d < 7; d++) {
@@ -426,7 +421,6 @@ export default function TaskCalendarView({
 
   // Current Day tasks for Day Mode
   const currentDayTasks = useMemo(() => {
-    const targetKey = formatDateKey(currentDate);
     const targetTime = currentDate.getTime();
     return preparedTasks.filter((t) => {
       if (!t.parsedStart || !t.parsedDue) return false;
@@ -553,6 +547,8 @@ export default function TaskCalendarView({
       {/* VIEW RENDER 1: MONTH VIEW (Design Matching User's Image) */}
       {calendarMode === 'month' && (
         <div className="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 overflow-hidden shadow-xs">
+          <div className="overflow-x-auto">
+            <div className="min-w-[640px]">
           {/* Day of Week Headers */}
           <div className="grid grid-cols-7 border-b border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-900/60 text-center">
             {DAYS_OF_WEEK.map((day, idx) => (
@@ -666,6 +662,8 @@ export default function TaskCalendarView({
                 </div>
               </div>
             ))}
+          </div>
+            </div>
           </div>
         </div>
       )}

@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import {
-  ArrowLeft,
   Mail,
   Phone,
   Building2,
@@ -18,7 +17,7 @@ import {
   ShieldCheck,
   ArrowRight,
 } from 'lucide-react';
-import ThemeToggle from '@/components/common/ThemeToggle';
+import PublicSubpageHeader from '@/components/common/PublicSubpageHeader';
 
 export default function ContactPage() {
   const [fullName, setFullName] = useState('');
@@ -102,71 +101,29 @@ export default function ContactPage() {
       <div className="pointer-events-none absolute -bottom-40 left-1/3 w-96 h-96 bg-purple-500/10 rounded-full blur-[120px]" />
 
       {/* Top Navbar */}
-      <header className="relative z-20 border-b border-white/[0.08] bg-[#070b18]/90 backdrop-blur-md sticky top-0">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors group text-sm font-medium"
-          >
-            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 text-cyan-400" />
-            <span>Back to Home</span>
-          </Link>
-
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-cyan-400 via-indigo-500 to-fuchsia-500 p-0.5 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-              <div className="w-full h-full bg-[#070b18] rounded-[10px] flex items-center justify-center">
-                <Sparkles className="w-4 h-4 text-cyan-400" />
-              </div>
-            </div>
-            <span className="font-black text-lg tracking-tight text-white">
-              Adsetspro<span className="text-cyan-400">flow</span>
-            </span>
-          </Link>
-
-          <div className="flex items-center gap-3">
-            <Link
-              href="/pricing"
-              className="text-xs text-zinc-400 hover:text-white font-medium transition-colors hidden sm:inline"
-            >
-              Pricing
-            </Link>
-            <Link
-              href="/blog"
-              className="text-xs text-zinc-400 hover:text-white font-medium transition-colors hidden sm:inline"
-            >
-              Blog
-            </Link>
-
-            <Link
-              href="/register"
-              className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-teal-500 to-indigo-600 hover:opacity-90 text-white transition-all shadow-md shadow-cyan-500/20"
-            >
-              Register Now
-            </Link>
-
-            <div className="pl-1 border-l border-white/10 flex items-center">
-              <ThemeToggle />
-            </div>
-          </div>
-        </div>
-      </header>
+      <PublicSubpageHeader
+        backHref="/"
+        backLabel="Back to Home"
+        activePage="contact"
+        variant="contact"
+      />
 
       {/* Main Content */}
-      <main className="relative z-10 flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-16 flex flex-col justify-center">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <main className="relative z-10 flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-16 flex flex-col justify-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-start">
           {/* Left Column: Information & Brand Value */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-bold uppercase tracking-wider">
+          <div className="lg:col-span-5 space-y-5 sm:space-y-6">
+            <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-[11px] sm:text-xs font-bold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
               <span>Direct Enterprise Assistance</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
-              Let&apos;s build velocity for your startup.
+            <h1 className="text-2xl min-[380px]:text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+              Let&apos;s build your startup&apos;s next success story.
             </h1>
 
             <p className="text-sm sm:text-base text-zinc-400 leading-relaxed font-normal">
-              Have questions about multi-tenant workspace architecture, AI copilot capabilities, custom integrations, or pricing plans? Reach out and our core engineering team will contact you directly.
+              Have questions about project management, AI-powered productivity, team collaboration, integrations, or pricing? Connect with our team and let&apos;s make work smarter.
             </p>
 
             {/* Direct Contact Cards */}
@@ -178,10 +135,10 @@ export default function ContactPage() {
                 <div>
                   <p className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">Email Inquiry</p>
                   <a
-                    href="mailto:contact@adsetsproflow.com"
+                    href="mailto:adsetsproflow@gmail.com"
                     className="text-sm font-bold text-white hover:text-cyan-400 transition-colors"
                   >
-                    contact@adsetsproflow.com
+                    adsetsproflow@gmail.com
                   </a>
                   <p className="text-[11px] text-zinc-500 mt-0.5">Typical response within 2 hours</p>
                 </div>
@@ -193,7 +150,12 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <p className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">Direct WhatsApp &amp; Call</p>
-                  <p className="text-sm font-bold text-white">+91 98765 43210</p>
+                  <a
+                    href="tel:+919360729336"
+                    className="text-sm font-bold text-white hover:text-emerald-400 transition-colors block"
+                  >
+                    9360729336
+                  </a>
                   <p className="text-[11px] text-zinc-500 mt-0.5">Mon - Sat, 09:00 AM - 07:00 PM IST</p>
                 </div>
               </div>
@@ -204,7 +166,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <p className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">Guaranteed Response</p>
-                  <p className="text-xs text-zinc-300 font-medium">All enquiries are reviewed and answered directly by technical founders and product leads.</p>
+                  <p className="text-xs text-zinc-300 font-medium">Every enquiry is personally reviewed and answered by our dedicated product and technical team.</p>
                 </div>
               </div>
             </div>
@@ -212,7 +174,7 @@ export default function ContactPage() {
 
           {/* Right Column: Contact Form */}
           <div className="lg:col-span-7">
-            <div className="p-6 sm:p-10 rounded-3xl bg-zinc-950/80 border border-zinc-800/80 shadow-2xl relative backdrop-blur-xl">
+            <div className="p-5 sm:p-10 rounded-3xl bg-zinc-950/80 border border-zinc-800/80 shadow-2xl relative backdrop-blur-xl">
               {isSuccess ? (
                 <div className="py-12 px-4 text-center space-y-4">
                   <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 mx-auto flex items-center justify-center animate-bounce">
@@ -271,7 +233,7 @@ export default function ContactPage() {
                           required
                           value={fullName}
                           onChange={(e) => setFullName(e.target.value)}
-                          placeholder="e.g. Alex Johnson"
+                          placeholder="Enter your name"
                           className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-500 transition-colors"
                         />
                       </div>
@@ -289,7 +251,7 @@ export default function ContactPage() {
                           required
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          placeholder="alex@company.com"
+                          placeholder="Enter your email"
                           className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-500 transition-colors"
                         />
                       </div>
@@ -313,7 +275,7 @@ export default function ContactPage() {
                             const digits = e.target.value.replace(/\D/g, '').slice(0, 10);
                             setPhone(digits);
                           }}
-                          placeholder="9876543210 (10 digits)"
+                          placeholder="Enter your phone number (10 digits)"
                           className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-500 transition-colors font-mono"
                         />
                       </div>
@@ -331,7 +293,7 @@ export default function ContactPage() {
                           type="text"
                           value={companyName}
                           onChange={(e) => setCompanyName(e.target.value)}
-                          placeholder="e.g. Acme Media Corp"
+                          placeholder="Enter your company name"
                           className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-500 transition-colors"
                         />
                       </div>

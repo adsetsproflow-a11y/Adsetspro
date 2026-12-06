@@ -567,11 +567,11 @@ export default function WorkspaceDashboardPage() {
       {/* TOP BAR: Title & Real-time Live Sync Indicator */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
             <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white">
               {data?.company?.name || 'Workspace'} Executive Dashboard
             </h1>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5 shadow-sm shadow-emerald-500/10">
+            <span className="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5 shadow-sm shadow-emerald-500/10">
               <span className={`w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 ${isSyncing ? 'animate-ping' : ''}`}></span>
               {isSyncing ? 'Syncing...' : 'Real-time Live Sync'}
             </span>
@@ -762,7 +762,7 @@ export default function WorkspaceDashboardPage() {
               <Users className="w-4 h-4" />
             </div>
           </div>
-          <p className="text-3xl font-black text-slate-900 dark:text-white">{kpis.totalEmployees}</p>
+          <p className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">{kpis.totalEmployees}</p>
           <p className="text-[11px] text-slate-500 dark:text-zinc-400">Active company staff</p>
         </div>
 
@@ -776,7 +776,7 @@ export default function WorkspaceDashboardPage() {
               <Building className="w-4 h-4" />
             </div>
           </div>
-          <p className="text-3xl font-black text-slate-900 dark:text-white">{kpis.totalDepartments}</p>
+          <p className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">{kpis.totalDepartments}</p>
           <p className="text-[11px] text-slate-500 dark:text-zinc-400">Active divisions</p>
         </div>
 
@@ -790,7 +790,7 @@ export default function WorkspaceDashboardPage() {
               <Briefcase className="w-4 h-4" />
             </div>
           </div>
-          <p className="text-3xl font-black text-slate-900 dark:text-white">{kpis.activeProjects}</p>
+          <p className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">{kpis.activeProjects}</p>
           <p className="text-[11px] text-slate-500 dark:text-zinc-400">In-flight initiatives</p>
         </div>
 
@@ -804,7 +804,7 @@ export default function WorkspaceDashboardPage() {
               <Clock className="w-4 h-4" />
             </div>
           </div>
-          <p className="text-3xl font-black text-amber-600 dark:text-amber-400">{kpis.tasksAwaitingReview}</p>
+          <p className="text-2xl sm:text-3xl font-black text-amber-600 dark:text-amber-400">{kpis.tasksAwaitingReview}</p>
           <Link
             href={`/c/${companySlug}/review`}
             className="text-[11px] text-amber-700 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300 font-semibold inline-flex items-center gap-1"
@@ -822,7 +822,7 @@ export default function WorkspaceDashboardPage() {
             <span className="text-xs font-bold uppercase tracking-wider text-red-700 dark:text-red-300">Overdue Tasks</span>
             <AlertTriangle className="w-4 h-4 text-red-600 dark:text-red-400 animate-pulse" />
           </div>
-          <p className="text-3xl font-black text-red-600 dark:text-red-400">{kpis.overdueTasks}</p>
+          <p className="text-2xl sm:text-3xl font-black text-red-600 dark:text-red-400">{kpis.overdueTasks}</p>
           <p className="text-[11px] text-red-700/80 dark:text-red-300/80">Requires escalation</p>
         </div>
 
@@ -834,7 +834,7 @@ export default function WorkspaceDashboardPage() {
             </span>
             <Clock className="w-4 h-4 text-sky-600 dark:text-sky-400" />
           </div>
-          <p className="text-3xl font-black text-slate-900 dark:text-white">{kpis.inProgressTasks}</p>
+          <p className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">{kpis.inProgressTasks}</p>
           <p className="text-[11px] text-slate-500 dark:text-zinc-400">Actively being worked</p>
         </div>
 
@@ -846,7 +846,7 @@ export default function WorkspaceDashboardPage() {
             </span>
             <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           </div>
-          <p className="text-3xl font-black text-emerald-600 dark:text-emerald-400">{kpis.approvedThisMonth}</p>
+          <p className="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400">{kpis.approvedThisMonth}</p>
           <p className="text-[11px] text-slate-500 dark:text-zinc-400">Accepted deliverables</p>
         </div>
 
@@ -858,13 +858,13 @@ export default function WorkspaceDashboardPage() {
             </span>
             <Calendar className="w-4 h-4 text-purple-600 dark:text-purple-400" />
           </div>
-          <p className="text-3xl font-black text-purple-700 dark:text-purple-300">{kpis.upcomingDeadlines}</p>
+          <p className="text-2xl sm:text-3xl font-black text-purple-700 dark:text-purple-300">{kpis.upcomingDeadlines}</p>
           <p className="text-[11px] text-slate-500 dark:text-zinc-400">Due within next 7 days</p>
         </div>
       </div>
 
       {/* SCALABLE EMPLOYEE WORKLOAD & LIFECYCLE SECTION (SCALES TO 50-100+ EMPLOYEES) */}
-      <div className="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 space-y-6 shadow-sm dark:shadow-xl">
+      <div className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 space-y-5 sm:space-y-6 shadow-sm dark:shadow-xl">
         {/* Header & View Mode Switcher */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
@@ -1000,9 +1000,9 @@ export default function WorkspaceDashboardPage() {
         )}
 
         {/* SEARCH, FILTER, AND SORT CONTROLS TOOLBAR */}
-        <div className="flex flex-col sm:flex-row flex-wrap items-center gap-3 pt-2">
+        <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-2">
           {/* Search Member input */}
-          <div className="relative flex-1 min-w-[220px] w-full">
+          <div className="relative flex-1 min-w-[200px] w-full">
             <Search className="w-4 h-4 text-slate-400 dark:text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -1026,7 +1026,7 @@ export default function WorkspaceDashboardPage() {
             <select
               value={selectedDeptFilter}
               onChange={(e) => setSelectedDeptFilter(e.target.value)}
-              className="bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs text-slate-800 dark:text-zinc-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-emerald-500 cursor-pointer"
+              className="w-full sm:w-auto bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs text-slate-800 dark:text-zinc-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-emerald-500 cursor-pointer"
             >
               <option value="all">All Departments</option>
               {data.departments.map((d) => (
@@ -1041,7 +1041,7 @@ export default function WorkspaceDashboardPage() {
           <select
             value={selectedStatusFilter}
             onChange={(e) => setSelectedStatusFilter(e.target.value)}
-            className="bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs text-slate-800 dark:text-zinc-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-emerald-500 cursor-pointer"
+            className="w-full sm:w-auto bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs text-slate-800 dark:text-zinc-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-emerald-500 cursor-pointer"
           >
             <option value="all">All Capacities</option>
             <option value="overloaded">Overloaded (&gt; 7 tasks)</option>
@@ -1052,12 +1052,12 @@ export default function WorkspaceDashboardPage() {
           </select>
 
           {/* Sort Selector */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 w-full sm:w-auto">
             <span className="text-[11px] text-slate-400 dark:text-zinc-500 hidden sm:inline">Sort:</span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs text-slate-800 dark:text-zinc-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-emerald-500 cursor-pointer"
+              className="w-full sm:w-auto bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs text-slate-800 dark:text-zinc-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-emerald-500 cursor-pointer"
             >
               <option value="workload_desc">Highest Workload</option>
               <option value="overdue_desc">Most Overdue</option>
@@ -1321,8 +1321,8 @@ export default function WorkspaceDashboardPage() {
       {/* ROW 3: Charts (Donut Task Status & Bar Department Workload) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Donut Chart: Task Status Distribution */}
-        <div className="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 space-y-4 shadow-sm dark:shadow-xl">
-          <div className="flex items-center justify-between">
+        <div className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 space-y-4 shadow-sm dark:shadow-xl">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <CheckSquare className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
               <span>Task Status Distribution</span>
@@ -1369,8 +1369,8 @@ export default function WorkspaceDashboardPage() {
         </div>
 
         {/* Bar Chart: Department Workload */}
-        <div className="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 space-y-4 shadow-sm dark:shadow-xl">
-          <div className="flex items-center justify-between">
+        <div className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 space-y-4 shadow-sm dark:shadow-xl">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Building className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
               <span>Department Workload</span>
@@ -1382,13 +1382,13 @@ export default function WorkspaceDashboardPage() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={data?.charts.departmentWorkload || []}
-                margin={{ top: 10, right: 10, left: -20, bottom: 20 }}
+                margin={{ top: 10, right: 10, left: -20, bottom: 26 }}
               >
                 <CartesianGrid strokeDasharray="3 3" stroke={isDark ? "#27272a" : "#e2e8f0"} vertical={false} />
                 <XAxis
                   dataKey="department"
                   stroke={isDark ? "#a1a1aa" : "#334155"}
-                  fontSize={11}
+                  fontSize={10}
                   tickLine={false}
                   interval={0}
                   angle={-15}
@@ -1417,8 +1417,8 @@ export default function WorkspaceDashboardPage() {
       {/* ROW 4: Charts (Line Weekly Trend & Bar Priority Distribution) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Line Chart: Weekly Task Completion Trend */}
-        <div className="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 space-y-4 shadow-sm dark:shadow-xl">
-          <div className="flex items-center justify-between">
+        <div className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 space-y-4 shadow-sm dark:shadow-xl">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <TrendingUp className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span>Weekly Task Completion Trend</span>
@@ -1461,8 +1461,8 @@ export default function WorkspaceDashboardPage() {
         </div>
 
         {/* Bar Chart: Priority Distribution */}
-        <div className="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 space-y-4 shadow-sm dark:shadow-xl">
-          <div className="flex items-center justify-between">
+        <div className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 space-y-4 shadow-sm dark:shadow-xl">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
               <span>Priority Distribution</span>
@@ -1503,7 +1503,7 @@ export default function WorkspaceDashboardPage() {
       </div>
 
       {/* SECTION: Tasks Due Soon (Full Width & Responsive Table) */}
-      <div className="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 space-y-4 shadow-sm dark:shadow-xl">
+      <div className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 space-y-4 shadow-sm dark:shadow-xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/20 flex items-center justify-center text-purple-600 dark:text-purple-400">
@@ -1657,8 +1657,8 @@ export default function WorkspaceDashboardPage() {
             className="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
           />
 
-          <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-            <div className="w-screen max-w-md bg-white dark:bg-zinc-950 border-l border-slate-200 dark:border-zinc-800 p-6 flex flex-col shadow-2xl space-y-5 overflow-y-auto">
+          <div className="fixed inset-y-0 right-0 max-w-full flex pl-4 sm:pl-10">
+            <div className="w-screen max-w-md bg-white dark:bg-zinc-950 border-l border-slate-200 dark:border-zinc-800 p-4 sm:p-6 flex flex-col shadow-2xl space-y-5 overflow-y-auto">
               {/* Drawer Header */}
               <div className="flex items-start justify-between pb-4 border-b border-slate-200 dark:border-zinc-800/80">
                 <div className="flex items-center gap-3">

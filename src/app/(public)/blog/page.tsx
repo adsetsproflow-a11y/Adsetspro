@@ -3,16 +3,14 @@
 import React from 'react';
 import Link from 'next/link';
 import {
-  ArrowLeft,
   ArrowRight,
   Sparkles,
   Calendar,
   Clock,
-  Tag,
   CheckCircle2,
   BookOpen,
 } from 'lucide-react';
-import ThemeToggle from '@/components/common/ThemeToggle';
+import PublicSubpageHeader from '@/components/common/PublicSubpageHeader';
 
 export default function BlogListingPage() {
   const blogPosts = [
@@ -38,62 +36,17 @@ export default function BlogListingPage() {
       <div className="pointer-events-none absolute -bottom-40 left-1/3 w-96 h-96 bg-purple-500/10 rounded-full blur-[140px]" />
 
       {/* Top Header */}
-      <header className="border-b border-white/[0.08] bg-[#070913]/90 backdrop-blur-md sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors group text-sm font-medium"
-          >
-            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 text-indigo-400" />
-            <span>Back to Home</span>
-          </Link>
-
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-cyan-400 via-indigo-500 to-fuchsia-500 p-0.5 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-              <div className="w-full h-full bg-[#070913] rounded-[10px] flex items-center justify-center">
-                <Sparkles className="w-4 h-4 text-cyan-400" />
-              </div>
-            </div>
-            <span className="font-black text-lg tracking-tight text-white">
-              Adsetspro<span className="text-cyan-400">flow</span>
-            </span>
-          </Link>
-
-          <div className="flex items-center gap-3">
-            <Link
-              href="/pricing"
-              className="text-xs text-zinc-400 hover:text-white font-medium transition-colors hidden sm:inline"
-            >
-              Pricing
-            </Link>
-            <Link
-              href="/contact"
-              className="text-xs text-zinc-400 hover:text-white font-medium transition-colors hidden sm:inline"
-            >
-              Contact Us
-            </Link>
-            <Link
-              href="/register"
-              className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-indigo-500 to-cyan-500 text-white hover:opacity-90 transition-opacity shadow-md shadow-indigo-500/20"
-            >
-              Register Now
-            </Link>
-            <div className="pl-1 border-l border-white/10 flex items-center">
-              <ThemeToggle />
-            </div>
-          </div>
-        </div>
-      </header>
+      <PublicSubpageHeader backHref="/" backLabel="Back to Home" activePage="blog" />
 
       {/* Main Content */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-16">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pink-500/10 border border-pink-500/20 text-pink-300 text-xs font-semibold mb-3">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
+          <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 rounded-full bg-pink-500/10 border border-pink-500/20 text-pink-300 text-[11px] sm:text-xs font-semibold mb-3">
             <BookOpen className="w-3.5 h-3.5 text-pink-400" />
             <span>Adsetspro Flow Insights &amp; Guides</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+          <h1 className="text-2xl min-[380px]:text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
             Learn, Build &amp; Scale Faster
           </h1>
           <p className="mt-3 text-xs sm:text-sm text-zinc-400 leading-relaxed">

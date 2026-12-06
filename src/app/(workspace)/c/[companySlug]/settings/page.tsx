@@ -488,7 +488,7 @@ export default function WorkspaceSettingsPage() {
                 required
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
-                placeholder="e.g. Acme Corporation"
+                placeholder="Enter your organization name"
                 className="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-indigo-500"
               />
             </div>

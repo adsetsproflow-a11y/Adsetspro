@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import SectionAmbience from './SectionAmbience';
-import { ArrowRight, Clock, Sparkles, LayoutGrid, UserCheck, AlarmClock } from 'lucide-react';
+import { ArrowRight, Clock, Sparkles, CalendarClock, UserCheck, AlarmClock } from 'lucide-react';
 
 // =============================================================================
 // PLAN SMARTER: centered showcase (different rhythm from the 2-column sections)
@@ -14,7 +14,7 @@ import { ArrowRight, Clock, Sparkles, LayoutGrid, UserCheck, AlarmClock } from '
 // =============================================================================
 
 const STEPS = [
-  { icon: LayoutGrid, text: 'Drag-and-drop Kanban and sticky column table views' },
+  { icon: CalendarClock, text: 'Calendar Monitor & Task Overview' },
   { icon: UserCheck, text: 'One-click employee task assignments with smart skill matching' },
   { icon: AlarmClock, text: 'Instant visual urgency cues for tasks due within 1 hour' },
 ];

@@ -36,9 +36,16 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 const THEME_STORAGE_KEY = 'saas_pm_theme';
 const ACCENT_STORAGE_KEY = 'saas_pm_accent';
 
+const isDarkLockedPath = (path: string | null | undefined) =>
+  path === '/' ||
+  path === '/pricing' ||
+  path === '/blog' ||
+  Boolean(path?.startsWith('/blog/')) ||
+  path === '/contact';
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isHomePage = pathname === '/';
+  const isLockedDark = isDarkLockedPath(pathname);
 
   // Default is LIGHT mode and INDIGO accent as requested
   const [theme, setThemeState] = useState<ThemeMode>('light');
@@ -52,9 +59,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     if (typeof document === 'undefined') return;
     const root = document.documentElement;
 
-    // Home page is strictly locked to dark mode ("home page maatum dark mode la irukkatum")
-    const onHome = typeof window !== 'undefined' ? window.location.pathname === '/' : isHomePage;
-    const effectiveTheme = onHome ? 'dark' : resolved;
+    // Public landing, pricing, blog, and contact pages are strictly locked to dark mode
+    const currentPath = typeof window !== 'undefined' ? window.location.pathname : pathname;
+    const effectiveTheme = isDarkLockedPath(currentPath) ? 'dark' : resolved;
 
     if (effectiveTheme === 'dark') {
       root.classList.add('dark');
@@ -89,8 +96,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
       setResolvedTheme(initialResolved);
 
-      // On home page, lock to dark; everywhere else, apply stored theme
-      if (pathname === '/') {
+      // On dark-locked public pages, lock to dark; everywhere else, apply stored theme
+      if (isLockedDark) {
         applyThemeToDOM('dark', storedAccent);
       } else {
         applyThemeToDOM(initialResolved, storedAccent);
@@ -100,15 +107,15 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setMounted(true);
   }, []);
 
-  // React to pathname route changes (switching between home page and workspace/app pages)
+  // React to pathname route changes (switching between dark-only public pages and workspace/app pages)
   useEffect(() => {
     if (!mounted) return;
-    if (pathname === '/') {
+    if (isLockedDark) {
       applyThemeToDOM('dark', accent);
     } else {
       applyThemeToDOM(resolvedTheme, accent);
     }
-  }, [pathname, mounted, resolvedTheme, accent]);
+  }, [pathname, isLockedDark, mounted, resolvedTheme, accent]);
 
   // Listen to system preference changes when in 'system' mode
   useEffect(() => {
@@ -181,8 +188,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
     setResolvedTheme(resolved);
 
-    // If currently on home page, keep home page dark; if in workspace or other pages, apply immediately
-    if (pathname === '/') {
+    // If currently on a dark-only public page, keep it dark; if in workspace or other pages, apply immediately
+    if (isLockedDark) {
       applyThemeToDOM('dark', accent);
     } else {
       applyThemeToDOM(resolved, accent);
@@ -203,7 +210,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem(ACCENT_STORAGE_KEY, newAccent);
     } catch {}
 
-    applyThemeToDOM(pathname === '/' ? 'dark' : resolvedTheme, newAccent);
+    applyThemeToDOM(isLockedDark ? 'dark' : resolvedTheme, newAccent);
 
     try {
       window.dispatchEvent(
@@ -225,7 +232,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       value={{
         theme,
         accent,
-        resolvedTheme: isHomePage ? 'dark' : resolvedTheme,
+        resolvedTheme: isLockedDark ? 'dark' : resolvedTheme,
         setTheme,
         setAccent,
         toggleTheme,

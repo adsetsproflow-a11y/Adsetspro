@@ -131,7 +131,7 @@ export default function RegisterCompanyPage() {
                     required
                     value={formData.companyName}
                     onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
-                    placeholder="Acme Corporation"
+                    placeholder="Enter your company name"
                     className="w-full pl-10 pr-4 py-2.5 bg-zinc-950/60 border border-zinc-800 rounded-xl text-zinc-100 placeholder:text-zinc-600 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
                   />
                 </div>
@@ -149,7 +149,7 @@ export default function RegisterCompanyPage() {
                       required
                       value={formData.fullName}
                       onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                      placeholder="Jane Doe"
+                      placeholder="Enter your name"
                       className="w-full pl-10 pr-4 py-2.5 bg-zinc-950/60 border border-zinc-800 rounded-xl text-zinc-100 placeholder:text-zinc-600 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
                     />
                   </div>
@@ -177,7 +177,7 @@ export default function RegisterCompanyPage() {
                         const digits = e.target.value.replace(/\D/g, '').slice(0, 10);
                         setFormData({ ...formData, phone: digits });
                       }}
-                      placeholder="98765 43210"
+                      placeholder="Enter your mobile number"
                       className={`w-full pl-20 pr-10 py-2.5 bg-zinc-950/60 border rounded-xl text-zinc-100 placeholder:text-zinc-600 text-sm focus:outline-none focus:ring-1 transition-all ${
                         phoneTouched && formData.phone && !isValidIndianPhone(formData.phone)
                           ? 'border-red-500/60 focus:border-red-500 focus:ring-red-500'
@@ -215,7 +215,7 @@ export default function RegisterCompanyPage() {
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="jane@acme.com"
+                    placeholder="Enter your email"
                     className="w-full pl-10 pr-4 py-2.5 bg-zinc-950/60 border border-zinc-800 rounded-xl text-zinc-100 placeholder:text-zinc-600 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
                   />
                 </div>

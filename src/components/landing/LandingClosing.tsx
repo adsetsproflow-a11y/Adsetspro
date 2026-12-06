@@ -207,7 +207,7 @@ export default function LandingClosing({ faqs, onBookDemo }: LandingClosingProps
                 </span>
               </div>
 
-              <h2 className="text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
+              <h2 className="text-3xl min-[380px]:text-4xl font-bold leading-[1.08] sm:leading-[1.05] tracking-tight sm:text-6xl">
                 Start building with{' '}
                 <span className="lc-shimmer bg-gradient-to-r from-violet-300 via-cyan-200 to-fuchsia-300 bg-clip-text text-transparent">
                   Adsetspro Flow
@@ -248,7 +248,9 @@ export default function LandingClosing({ faqs, onBookDemo }: LandingClosingProps
       <footer ref={footerRef} className="lc-reveal relative z-10 mt-12 overflow-hidden">
         <SectionAmbience focus="left" />
         {/* Glowing divider */}
-        <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/50 to-transparent" />
+        <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/50 to-transparent overflow-hidden">
+          <div className="lc-divider-beam h-full w-1/3 bg-gradient-to-r from-transparent via-cyan-300 to-transparent" />
+        </div>
         <div aria-hidden className="absolute left-1/2 top-0 h-40 w-[60%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-500/15 blur-3xl" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-64 bg-[radial-gradient(60%_100%_at_50%_100%,rgba(59,130,246,0.12),transparent)]" />
 
@@ -261,7 +263,7 @@ export default function LandingClosing({ faqs, onBookDemo }: LandingClosingProps
                   <img src="/images/adsetspro-logo.webp" alt="Adsetspro Flow Logo" className="h-full w-full object-contain scale-[1.65]" />
                 </span>
                 <span className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                  Adsetspro<span className="text-cyan-500 dark:text-cyan-400">flow</span>
+                  Adsetspro<span className="lc-brand-flow">flow</span>
                 </span>
               </Link>
               <p className="max-w-sm text-sm leading-relaxed text-slate-600 dark:text-white/60">
@@ -310,41 +312,20 @@ export default function LandingClosing({ faqs, onBookDemo }: LandingClosingProps
             </div>
           </div>
 
-          {/* Big wordmark: an SVG so it always fits the container width exactly */}
-          <svg
-            aria-hidden
-            className="pointer-events-none mt-14 block h-auto w-full select-none sm:mt-20"
-            viewBox="0 0 1200 190"
-            preserveAspectRatio="xMidYMax meet"
-          >
-            <defs>
-              <linearGradient id="lc-wm-fill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.16" />
-                <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="lc-wm-stroke" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#2dd4bf" stopOpacity="0.35" />
-                <stop offset="50%" stopColor="#60a5fa" stopOpacity="0.35" />
-                <stop offset="100%" stopColor="#6366f1" stopOpacity="0.35" />
-              </linearGradient>
-            </defs>
-            <text
-              x="600"
-              y="170"
-              textAnchor="middle"
-              textLength="1190"
-              lengthAdjust="spacingAndGlyphs"
-              fontSize="210"
-              fontWeight="900"
-              letterSpacing="-6"
-              fill="url(#lc-wm-fill)"
-              stroke="url(#lc-wm-stroke)"
-              strokeWidth="1"
-              className="lc-wordmark-text"
-            >
-              Adsetsproflow
-            </text>
-          </svg>
+          {/* Big modern Google-style kinetic wordmark */}
+          <div aria-hidden className="lc-item lc-wordmark-wrap mt-14 sm:mt-20 overflow-hidden pt-4 pb-1 select-none" style={{ '--d': '180ms' } as React.CSSProperties}>
+            <div className="lc-wordmark w-full flex items-baseline justify-center whitespace-nowrap font-black tracking-[-0.04em] leading-[1.02]">
+              {'Adsetsproflow'.split('').map((ch, idx) => (
+                <span
+                  key={idx}
+                  className="lc-wm-char inline-block"
+                  style={{ '--li': idx } as React.CSSProperties}
+                >
+                  {ch}
+                </span>
+              ))}
+            </div>
+          </div>
 
           {/* Bottom bar */}
           <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-8 text-xs text-slate-500 dark:border-white/[0.06] dark:text-white/45 sm:flex-row sm:pr-20">
@@ -483,14 +464,71 @@ export default function LandingClosing({ faqs, onBookDemo }: LandingClosingProps
           transform: scaleX(1);
           transform-origin: left;
         }
-        .lc-root .lc-wordmark-text {
-          font-family: inherit;
+        .lc-root .lc-divider-beam {
+          animation: lcDividerBeam 6s ease-in-out infinite;
+        }
+        @keyframes lcDividerBeam {
+          0% { transform: translateX(-100%); opacity: 0; }
+          20%, 80% { opacity: 0.9; }
+          100% { transform: translateX(400%); opacity: 0; }
+        }
+        .lc-root .lc-brand-flow {
+          background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc, #38bdf8);
+          background-size: 200% auto;
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+          animation: lcFlowGradient 4.5s linear infinite;
+        }
+        .lc-root .lc-wordmark-wrap {
+          container-type: inline-size;
+        }
+        .lc-root .lc-wordmark {
+          font-size: clamp(1.75rem, 13.9cqi, 11.2rem);
+          -webkit-mask-image: linear-gradient(to bottom, #000 18%, rgba(0, 0, 0, 0.58) 68%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 18%, rgba(0, 0, 0, 0.58) 68%, transparent 100%);
+        }
+        .lc-root .lc-wm-char {
+          color: rgba(255, 255, 255, 0.08);
+          -webkit-text-stroke: 1px rgba(255, 255, 255, 0.11);
+          transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease, -webkit-text-stroke-color 0.35s ease;
+          animation: lcGoogleCharWave 5.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+          animation-delay: calc(var(--li, 0) * 95ms);
+        }
+        .lc-root .lc-wm-char:hover {
+          color: rgba(186, 230, 253, 0.65);
+          -webkit-text-stroke-color: rgba(56, 189, 248, 0.85);
+          transform: translateY(-8px) scale(1.03);
+        }
+        @keyframes lcFlowGradient {
+          0% { background-position: 0% 50%; }
+          100% { background-position: 200% 50%; }
+        }
+        @keyframes lcGoogleCharWave {
+          0%, 60%, 100% {
+            transform: translateY(0px);
+            color: rgba(255, 255, 255, 0.08);
+            -webkit-text-stroke-color: rgba(255, 255, 255, 0.11);
+            text-shadow: none;
+          }
+          18% {
+            transform: translateY(-6px);
+            color: rgba(125, 211, 252, 0.38);
+            -webkit-text-stroke-color: rgba(56, 189, 248, 0.72);
+            text-shadow: 0 0 28px rgba(56, 189, 248, 0.35);
+          }
+          34% {
+            transform: translateY(-2px);
+            color: rgba(167, 139, 250, 0.32);
+            -webkit-text-stroke-color: rgba(139, 92, 246, 0.6);
+            text-shadow: 0 0 26px rgba(139, 92, 246, 0.28);
+          }
         }
 
         @media (prefers-reduced-motion: reduce) {
           .lc-root .lc-reveal .lc-item { opacity: 1; transform: none; filter: none; transition: none; }
           .lc-root .lc-reveal .lc-faq-in { opacity: 1; transform: none; transition: none; }
-          .lc-root .lc-aurora, .lc-root .lc-shimmer, .lc-root .lc-btn-shine { animation: none; }
+          .lc-root .lc-aurora, .lc-root .lc-shimmer, .lc-root .lc-btn-shine, .lc-root .lc-divider-beam, .lc-root .lc-brand-flow, .lc-root .lc-wm-char { animation: none; }
         }
       `}</style>
     </div>

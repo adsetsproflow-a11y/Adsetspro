@@ -663,7 +663,7 @@ export default function InvitationsPage() {
                     disabled={quota?.isLimitReached}
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    placeholder="e.g. Sarah Connor"
+                    placeholder="Enter employee full name"
                     className="w-full px-3 py-2.5 bg-zinc-900 border border-zinc-800 rounded-xl text-xs text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-indigo-500 disabled:opacity-50"
                   />
                 </div>
@@ -678,7 +678,7 @@ export default function InvitationsPage() {
                     disabled={quota?.isLimitReached}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="sarah@company.com"
+                    placeholder="Enter email"
                     className="w-full px-3 py-2.5 bg-zinc-900 border border-zinc-800 rounded-xl text-xs text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-indigo-500 disabled:opacity-50"
                   />
                 </div>
