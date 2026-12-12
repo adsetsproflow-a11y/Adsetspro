@@ -3,6 +3,7 @@ import Script from 'next/script';
 import './globals.css';
 import { ThemeProvider } from '@/lib/theme/ThemeContext';
 import FloatingWhatsAppButton from '@/components/common/FloatingWhatsAppButton';
+import AntiCopyGuard from '@/components/common/AntiCopyGuard';
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://adsetsproflow.com'),
@@ -10,12 +11,13 @@ export const metadata: Metadata = {
   description: 'Adsetspro Flow - Multi-Tenant SaaS Project Management with Web Audio Alarms, WebP Studio, Gamified Leaderboard, and Dynamic Tenant Isolation',
   icons: {
     icon: [
-      { url: '/images/adsetspro-logo.webp', type: 'image/webp' },
-      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon-192x192.png', type: 'image/png', sizes: '192x192' },
+      { url: '/favicon-48x48.png', type: 'image/png', sizes: '48x48' },
       { url: '/favicon-32x32.webp', type: 'image/webp', sizes: '32x32' },
+      { url: '/favicon.ico', sizes: 'any' },
     ],
     shortcut: '/favicon.ico',
-    apple: '/images/adsetspro-logo.webp',
+    apple: '/favicon-192x192.png',
   },
 };
 
@@ -75,6 +77,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-slate-50 dark:bg-[#070b14] text-slate-900 dark:text-zinc-100 transition-colors duration-200">
         <ThemeProvider>
+          <AntiCopyGuard />
           {children}
           <FloatingWhatsAppButton />
         </ThemeProvider>

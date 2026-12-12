@@ -1,13 +1,36 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
-import fs from 'fs';
-import path from 'path';
 
-function getLiveGeminiApiKey(): string {
-  if (process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim() !== '') {
-    return process.env.GEMINI_API_KEY.trim();
+function getLiveOpenAiApiKey(): string {
+  if (process.env.OPENAI_API_KEY && process.env.OPENAI_API_KEY.trim() !== '') {
+    return process.env.OPENAI_API_KEY.trim();
   }
   return '';
+}
+
+function parseEnhancedOutput(rawText: string): {
+  suggestedTitle?: string;
+  enhancedDescription: string;
+} {
+  let suggestedTitle = '';
+  let enhancedDescription = rawText.trim();
+
+  const titleMatch = rawText.match(/TITLE:\s*([^\r\n]+)/i);
+  if (titleMatch?.[1]) {
+    suggestedTitle = titleMatch[1].trim();
+  }
+
+  const descMatch = rawText.match(/DESCRIPTION:\s*([\s\S]+)/i);
+  if (descMatch?.[1]) {
+    enhancedDescription = descMatch[1].trim();
+  } else if (titleMatch) {
+    enhancedDescription = rawText.replace(/TITLE:\s*[^\r\n]+/i, '').trim();
+  }
+
+  return {
+    suggestedTitle: suggestedTitle || undefined,
+    enhancedDescription,
+  };
 }
 
 export async function POST(request: Request) {
@@ -28,13 +51,12 @@ export async function POST(request: Request) {
 
     if (!userInput) {
       return NextResponse.json(
-        { error: 'Please enter a Task Title or draft notes so Gemini can enhance it.' },
+        { error: 'Please enter a Task Title or draft notes so AI can enhance it.' },
         { status: 400 }
       );
     }
 
-    const geminiApiKey = getLiveGeminiApiKey();
-    console.log('[DEBUG Gemini Key]:', geminiApiKey ? geminiApiKey.slice(0, 12) + '...' : 'EMPTY');
+    const openaiApiKey = getLiveOpenAiApiKey();
 
     const prompt = `You are a senior Product Manager and technical lead in a modern enterprise project management platform.
 The user provided draft notes or a task topic (which may be brief, informal, or contain typos):
@@ -71,6 +93,8 @@ Important:
 - Do not output conversational filler (no "Sure! Here is...").`;
 
     let isRateLimited = false;
+    let apiKeyIssue = false;
+    let notice: string | undefined;
 
     // Smart fallback title and description if AI servers are unreachable or rate-limited
     let smartTitle = title || '';
@@ -106,113 +130,49 @@ ${smartTitle ? `Deliver and validate: ${smartTitle}` : 'Develop and deliver the 
 ### 💡 Implementation Guidelines & Edge Cases
 - Adhere to project architecture conventions and accessibility guidelines.`;
 
-    if (geminiApiKey) {
-      // Prioritize active model with verified quota
-      const candidateModels = [
-        'gemini-3-flash-preview',
-        'gemini-3.5-flash',
-        'gemini-3.6-flash',
-        'gemini-3.8-flash',
-      ];
+    if (openaiApiKey) {
+      const candidateModels = ['gpt-4o-mini', 'gpt-4.1-mini', 'gpt-4o'];
 
       for (const model of candidateModels) {
         try {
-          const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
+          const res = await fetch('https://api.openai.com/v1/chat/completions', {
             method: 'POST',
             headers: {
-              'x-goog-api-key': geminiApiKey,
+              Authorization: `Bearer ${openaiApiKey}`,
               'Content-Type': 'application/json',
             },
             signal: AbortSignal.timeout(20000),
             body: JSON.stringify({
               model,
-              input: prompt,
+              messages: [{ role: 'user', content: prompt }],
+              temperature: 0.4,
             }),
           });
 
           if (res.ok) {
             const data = await res.json();
-            const outputStep = data?.steps?.find((s: any) => s.type === 'model_output');
-            const rawText = outputStep?.content?.[0]?.text;
+            const rawText = data?.choices?.[0]?.message?.content;
 
-            if (rawText) {
-              let suggestedTitle = '';
-              let enhancedDescription = rawText.trim();
-
-              const titleMatch = rawText.match(/TITLE:\s*([^\r\n]+)/i);
-              if (titleMatch && titleMatch[1]) {
-                suggestedTitle = titleMatch[1].trim();
-              }
-
-              const descMatch = rawText.match(/DESCRIPTION:\s*([\s\S]+)/i);
-              if (descMatch && descMatch[1]) {
-                enhancedDescription = descMatch[1].trim();
-              } else if (titleMatch) {
-                enhancedDescription = rawText.replace(/TITLE:\s*[^\r\n]+/i, '').trim();
-              }
-
+            if (typeof rawText === 'string' && rawText.trim() !== '') {
+              const parsed = parseEnhancedOutput(rawText);
               return NextResponse.json({
                 success: true,
-                suggestedTitle: suggestedTitle || undefined,
-                enhancedDescription,
+                suggestedTitle: parsed.suggestedTitle,
+                enhancedDescription: parsed.enhancedDescription,
                 provider: model,
               });
             }
-          } else {
-            if (res.status === 429) {
-              isRateLimited = true;
-            }
+          } else if (res.status === 401 || res.status === 403) {
+            apiKeyIssue = true;
+            notice = 'Invalid or unauthorized OpenAI API key';
+            break;
+          } else if (res.status === 429) {
+            isRateLimited = true;
           }
-        } catch (mErr: any) {
-          console.warn(`[Gemini Model ${model}] Error:`, mErr?.message);
+        } catch (mErr: unknown) {
+          const msg = mErr instanceof Error ? mErr.message : String(mErr);
+          console.warn(`[OpenAI Model ${model}] Error:`, msg);
         }
-      }
-
-      // Secondary fallback to generateContent on gemini-3-flash-preview
-      try {
-        const genRes = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${geminiApiKey}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            signal: AbortSignal.timeout(20000),
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }],
-            }),
-          }
-        );
-
-        if (genRes.ok) {
-          const genData = await genRes.json();
-          const rawText = genData?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (rawText) {
-            let suggestedTitle = '';
-            let enhancedDescription = rawText.trim();
-
-            const titleMatch = rawText.match(/TITLE:\s*([^\r\n]+)/i);
-            if (titleMatch && titleMatch[1]) {
-              suggestedTitle = titleMatch[1].trim();
-            }
-
-            const descMatch = rawText.match(/DESCRIPTION:\s*([\s\S]+)/i);
-            if (descMatch && descMatch[1]) {
-              enhancedDescription = descMatch[1].trim();
-            } else if (titleMatch) {
-              enhancedDescription = rawText.replace(/TITLE:\s*[^\r\n]+/i, '').trim();
-            }
-
-            return NextResponse.json({
-              success: true,
-              suggestedTitle: suggestedTitle || undefined,
-              enhancedDescription,
-              provider: 'gemini-3-flash-preview',
-            });
-          }
-        } else if (genRes.status === 429) {
-          isRateLimited = true;
-        }
-      } catch (genErr) {
-        console.warn('[Gemini generateContent Fallback Error]:', genErr);
       }
     }
 
@@ -222,13 +182,13 @@ ${smartTitle ? `Deliver and validate: ${smartTitle}` : 'Develop and deliver the 
       enhancedDescription: fallbackDesc,
       provider: 'template-fallback',
       isRateLimited,
-      apiKeyMissing: !geminiApiKey,
+      apiKeyIssue,
+      notice,
+      apiKeyMissing: !openaiApiKey,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Error enhancing task description:', error);
-    return NextResponse.json(
-      { error: error?.message || 'Internal Server Error' },
-      { status: 500 }
-    );
+    const msg = error instanceof Error ? error.message : 'Internal Server Error';
+    return NextResponse.json({ error: msg }, { status: 500 });
   }
 }

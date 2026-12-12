@@ -16,9 +16,16 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Adsetspro Platform',
+  title: 'Privacy Policy | Adsetspro Flow',
   description:
-    'Learn how Adsetspro Platform protects your enterprise multi-tenant data, enforces strict tenant isolation, and complies with modern privacy standards.',
+    'Learn how Adsetspro Flow protects your enterprise multi-tenant data, enforces strict tenant isolation, and complies with modern privacy standards.',
+  icons: {
+    icon: [
+      { url: '/favicon-192x192.png', type: 'image/png', sizes: '192x192' },
+      { url: '/favicon-48x48.png', type: 'image/png', sizes: '48x48' },
+      { url: '/favicon.ico', sizes: 'any' },
+    ],
+  },
 };
 
 export default function PrivacyPolicyPage() {
@@ -58,7 +65,7 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-            Adsetspro Platform Privacy Policy
+            Adsetspro Flow Privacy Policy
           </h1>
 
           <p className="text-sm sm:text-base text-slate-600 dark:text-zinc-400 max-w-3xl leading-relaxed">

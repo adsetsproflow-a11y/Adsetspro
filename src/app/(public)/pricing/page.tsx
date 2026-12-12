@@ -9,7 +9,7 @@ const pricingJsonLd = {
       url: 'https://www.adsetsproflow.com/pricing',
       name: 'Plans & Pricing | Adsetspro Flow',
       description:
-        'Simple pricing for growing teams. Choose the Free plan for up to 3 users or the Premium plan at ₹300/month with unlimited projects and AI features, or request a custom enterprise setup.',
+        'Simple pricing for growing teams. Choose the Free plan for up to 3 users or the Premium plan at ₹300/user/month with unlimited projects and AI features, or request a custom enterprise setup.',
       isPartOf: { '@id': 'https://www.adsetsproflow.com/#website' },
       breadcrumb: { '@id': 'https://www.adsetsproflow.com/pricing#breadcrumb' },
       about: { '@id': 'https://www.adsetsproflow.com/#software' },
@@ -78,7 +78,7 @@ const pricingJsonLd = {
             billingDuration: 1,
             billingIncrement: 1,
             unitCode: 'MON',
-            unitText: 'month',
+            unitText: 'user / month',
           },
         },
       ],

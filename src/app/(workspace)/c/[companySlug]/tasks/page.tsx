@@ -286,7 +286,7 @@ export default function WorkspaceTasksPage() {
   const handleEnhanceDescription = async () => {
     if (!title.trim() && !description.trim()) {
       setAiNotice({
-        text: 'Please enter a Task Title or draft notes first so Gemini can enhance it.',
+        text: 'Please enter a Task Title or draft notes first so AI can enhance it.',
         type: 'info',
       });
       return;
@@ -310,7 +310,7 @@ export default function WorkspaceTasksPage() {
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || 'Failed to enhance description with Gemini');
+        throw new Error(data.error || 'Failed to enhance description with AI');
       }
 
       if (data.enhancedDescription) {
@@ -325,27 +325,27 @@ export default function WorkspaceTasksPage() {
 
         if (data.apiKeyIssue) {
           setAiNotice({
-            text: `Template generated. (Gemini reported: "${data.notice}". Please create a key in a new project at aistudio.google.com for live AI)`,
+            text: `Template generated. (OpenAI reported: "${data.notice}". Please verify OPENAI_API_KEY in .env)`,
             type: 'info',
           });
         } else if (data.apiKeyMissing) {
           setAiNotice({
-            text: 'Structured specification generated! (Add GEMINI_API_KEY in .env for live Gemini Flash generation)',
+            text: 'Structured specification generated! (Add OPENAI_API_KEY in .env for live AI generation)',
             type: 'info',
           });
         } else if (data.isRateLimited) {
           setAiNotice({
-            text: 'Template outline applied (Gemini Free Tier daily quota limit of 20 requests reached).',
+            text: 'Template outline applied (OpenAI rate/quota limit reached).',
             type: 'info',
           });
         } else if (data.provider === 'template-fallback') {
           setAiNotice({
-            text: 'Template outline generated (Gemini AI was temporarily unavailable).',
+            text: 'Template outline generated (OpenAI was temporarily unavailable).',
             type: 'info',
           });
         } else {
           setAiNotice({
-            text: '✨ Task description & title enhanced with Gemini Flash AI!',
+            text: '✨ Task description & title enhanced with AI!',
             type: 'success',
           });
         }
@@ -353,7 +353,7 @@ export default function WorkspaceTasksPage() {
     } catch (err: any) {
       console.error('Enhance error:', err);
       setAiNotice({
-        text: err.message || 'Error communicating with Gemini AI',
+        text: err.message || 'Error communicating with OpenAI',
         type: 'error',
       });
     } finally {
@@ -1641,17 +1641,17 @@ export default function WorkspaceTasksPage() {
                       onClick={handleEnhanceDescription}
                       disabled={isEnhancing}
                       className="px-2.5 py-1 rounded-lg bg-gradient-to-r from-indigo-500/20 via-purple-500/20 to-pink-500/20 hover:from-indigo-500/30 hover:via-purple-500/30 hover:to-pink-500/30 border border-indigo-500/40 hover:border-indigo-400/60 text-indigo-300 hover:text-white text-[11px] font-semibold inline-flex items-center gap-1.5 transition-all shadow-sm disabled:opacity-50 cursor-pointer"
-                      title="Use Gemini AI to elaborate this into a structured specification"
+                      title="Use AI to elaborate this into a structured specification"
                     >
                       {isEnhancing ? (
                         <>
                           <Loader2 className="w-3 h-3 animate-spin text-indigo-400" />
-                          <span>Gemini Flash elaborating...</span>
+                          <span>AI elaborating...</span>
                         </>
                       ) : (
                         <>
                           <Sparkles className="w-3 h-3 text-indigo-400" />
-                          <span>✨ Enhance with Gemini AI</span>
+                          <span>✨ Enhance with AI</span>
                         </>
                       )}
                     </button>
@@ -1676,7 +1676,7 @@ export default function WorkspaceTasksPage() {
                 <textarea
                   rows={6}
                   required
-                  placeholder="Provide specifications, scope, and acceptance criteria... (Tip: Enter brief notes or title and click 'Enhance with Gemini AI' to generate a full spec)"
+                  placeholder="Provide specifications, scope, and acceptance criteria... (Tip: Enter brief notes or title and click 'Enhance with AI' to generate a full spec)"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500 transition-colors resize-y min-h-[130px] leading-relaxed font-mono"

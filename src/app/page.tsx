@@ -45,6 +45,10 @@ const homeJsonLd = {
       },
       description:
         'Adsetspro Flow is an all-in-one project management tool built for modern startups and growing teams, combining tasks, AI assistance, team chat, and smart progress analytics in one workspace.',
+      sameAs: [
+        'https://www.facebook.com/adsetsproflow',
+        'https://www.instagram.com/adsetsproflow/',
+      ],
     },
     {
       '@type': 'WebSite',

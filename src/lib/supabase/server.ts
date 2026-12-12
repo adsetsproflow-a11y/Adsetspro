@@ -1,6 +1,7 @@
 import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
 import { Database } from '@/types/database.types';
+import { getVerifiedSessionFromCookieStore } from '@/lib/auth/sessionCookie';
 
 export async function createClient() {
   const cookieStore = await cookies();
@@ -31,32 +32,25 @@ export async function createClient() {
     },
   });
 
-  const sessionCookie = cookieStore.get('saaa_session')?.value;
-  if (sessionCookie) {
-    try {
-      const raw = sessionCookie.includes('%') ? decodeURIComponent(sessionCookie) : sessionCookie;
-      const decoded = Buffer.from(raw, 'base64').toString('utf8');
-      const parsed = JSON.parse(decoded);
-      if (parsed?.id && parsed?.email) {
-        const originalGetUser = client.auth.getUser.bind(client.auth);
-        client.auth.getUser = async (jwt?: string) => {
-          if (jwt) return originalGetUser(jwt);
-          return {
-            data: {
-              user: {
-                id: parsed.id,
-                email: parsed.email,
-                app_metadata: {},
-                user_metadata: { full_name: parsed.full_name },
-                aud: 'authenticated',
-                created_at: new Date().toISOString(),
-              } as any,
-            },
-            error: null,
-          };
-        };
-      }
-    } catch {}
+  const parsed = await getVerifiedSessionFromCookieStore(cookieStore);
+  if (parsed?.id && parsed?.email) {
+    const originalGetUser = client.auth.getUser.bind(client.auth);
+    client.auth.getUser = async (jwt?: string) => {
+      if (jwt) return originalGetUser(jwt);
+      return {
+        data: {
+          user: {
+            id: parsed.id,
+            email: parsed.email,
+            app_metadata: {},
+            user_metadata: { full_name: parsed.full_name },
+            aud: 'authenticated',
+            created_at: new Date().toISOString(),
+          } as any,
+        },
+        error: null,
+      };
+    };
   }
 
   return client;

@@ -18,16 +18,20 @@ import {
   Zap,
   Headphones,
   CreditCard,
+  Gift,
 } from 'lucide-react';
 import PublicSubpageHeader from '@/components/common/PublicSubpageHeader';
+import SocialMediaLinks from '@/components/common/SocialMediaLinks';
 
 export default function PricingPageClient() {
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('monthly');
   const freePlanLabel = 'FREE (₹0 - Up to 3 Users)';
   const premiumPlanLabel =
-    billingCycle === 'yearly' ? 'PREMIUM (₹3,240/yr - 10% OFF)' : 'PREMIUM (₹300/mo)';
+    billingCycle === 'yearly'
+      ? 'PREMIUM (₹3,240/year/user - 10% OFF)'
+      : 'PREMIUM (₹300/month/user)';
 
-  const [selectedPlan, setSelectedPlan] = useState<string>('PREMIUM (₹300/mo)');
+  const [selectedPlan, setSelectedPlan] = useState<string>('PREMIUM (₹300/month/user)');
   const [teamSize, setTeamSize] = useState<string>('6 - 25 members');
 
   // Form State
@@ -45,7 +49,9 @@ export default function PricingPageClient() {
     setBillingCycle(cycle);
     setSelectedPlan((prev) => {
       if (prev.includes('PREMIUM')) {
-        return cycle === 'yearly' ? 'PREMIUM (₹3,240/yr - 10% OFF)' : 'PREMIUM (₹300/mo)';
+        return cycle === 'yearly'
+          ? 'PREMIUM (₹3,240/year/user - 10% OFF)'
+          : 'PREMIUM (₹300/month/user)';
       }
       return prev;
     });
@@ -243,17 +249,17 @@ export default function PricingPageClient() {
             </div>
           </div>
 
-          {/* PREMIUM Plan Card (Most Popular) */}
+          {/* PREMIUM Plan Card (Recommended) */}
           <div
             onClick={() => selectPlanAndScroll(premiumPlanLabel)}
-            className={`relative rounded-3xl p-5 sm:p-8 flex flex-col justify-between transition-all duration-300 cursor-pointer relative group ${selectedPlan === premiumPlanLabel
+            className={`relative rounded-3xl p-5 pt-7 sm:p-8 flex flex-col justify-between transition-all duration-300 cursor-pointer relative group ${selectedPlan === premiumPlanLabel
                 ? 'bg-[#0f1424] border-2 border-pink-500 shadow-[0_0_50px_-5px_rgba(236,72,153,0.55)] ring-2 ring-pink-500/40 scale-[1.01]'
                 : 'bg-[#0b0f19]/95 border-2 border-pink-500/70 hover:border-pink-400 hover:bg-[#0c101c] shadow-[0_0_30px_-10px_rgba(236,72,153,0.25)]'
               }`}
           >
-            {/* MOST POPULAR Pill */}
-            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-gradient-to-r from-purple-600 to-pink-500 text-[10px] font-bold text-white uppercase tracking-wider shadow-md">
-              MOST POPULAR
+            {/* RECOMMENDED Pill */}
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap px-3.5 py-1 rounded-full bg-gradient-to-r from-purple-600 to-pink-500 text-[10px] font-bold text-white uppercase tracking-wider shadow-md">
+              RECOMMENDED
             </div>
 
             {selectedPlan === premiumPlanLabel && (
@@ -266,12 +272,12 @@ export default function PricingPageClient() {
               <span className="text-xs font-bold uppercase tracking-wider text-pink-400 block mb-3">
                 PREMIUM
               </span>
-              <div className="flex items-baseline gap-2 mb-1">
+              <div className="flex flex-wrap items-baseline gap-2 mb-1">
                 <span className="text-4xl sm:text-5xl font-extrabold text-white">
                   {billingCycle === 'yearly' ? '₹3,240' : '₹300'}
                 </span>
                 <span className="text-xs text-zinc-400">
-                  {billingCycle === 'yearly' ? '/year' : '/month'}
+                  {billingCycle === 'yearly' ? '/year/user' : '/month/user'}
                 </span>
                 {billingCycle === 'yearly' && (
                   <span className="text-xs text-zinc-500 line-through">₹3,600</span>
@@ -279,8 +285,8 @@ export default function PricingPageClient() {
               </div>
               <span className="text-xs text-zinc-400 block mb-6">
                 {billingCycle === 'yearly'
-                  ? '₹270/month • Save 10% (₹360 off)'
-                  : 'Full platform access'}
+                  ? '₹270 /month/user • Save 10% (₹360 off)'
+                  : 'Per user • Full platform access'}
               </span>
 
               <button
@@ -289,14 +295,32 @@ export default function PricingPageClient() {
                   e.stopPropagation();
                   selectPlanAndScroll(premiumPlanLabel);
                 }}
-                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 hover:from-pink-400 hover:to-indigo-500 text-white font-bold text-xs transition-all shadow-lg shadow-pink-500/30 cursor-pointer mb-8"
+                className={`w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 hover:from-pink-400 hover:to-indigo-500 text-white font-bold text-xs transition-all shadow-lg shadow-pink-500/30 cursor-pointer ${
+                  billingCycle === 'yearly' ? 'mb-5' : 'mb-8'
+                }`}
               >
                 {selectedPlan === premiumPlanLabel
                   ? '✓ Selected Plan'
                   : billingCycle === 'yearly'
-                    ? 'Pay ₹3,240/yr'
-                    : 'Pay ₹300/mo'}
+                    ? 'Get Started — ₹3,240 /yr/user'
+                    : 'Get Started — ₹300 /mo/user'}
               </button>
+
+              {billingCycle === 'yearly' && (
+                <div className="pr-offer-box relative mb-6 overflow-hidden rounded-xl border border-pink-400/50 bg-gradient-to-r from-pink-500/15 via-purple-500/15 to-cyan-500/15 px-3.5 py-3 flex items-center justify-between gap-3 shadow-[0_0_24px_-4px_rgba(236,72,153,0.45)]">
+                  <div
+                    aria-hidden="true"
+                    className="pr-offer-shine pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12"
+                  />
+                  <div className="relative z-10 text-xs leading-relaxed text-zinc-100">
+                    <span className="font-extrabold text-pink-300">December Offer:</span>{' '}
+                    Get 1 Month of Free Adsetspro AI Marketing Tool Access
+                  </div>
+                  <div className="pr-gift-icon relative z-10 w-9 h-9 rounded-lg bg-gradient-to-br from-pink-500 to-rose-500 text-white flex items-center justify-center shrink-0 shadow-lg shadow-pink-500/40 ring-1 ring-white/30">
+                    <Gift className="w-5 h-5" />
+                  </div>
+                </div>
+              )}
 
               <div className="space-y-3">
                 <span className="text-xs font-semibold text-zinc-400 block mb-1">Features</span>
@@ -548,18 +572,12 @@ export default function PricingPageClient() {
                   {isSubmitting ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Processing Activation Request...</span>
+                      <span>Submitting Form...</span>
                     </>
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
-                      <span>
-                        {selectedPlan.includes('FREE')
-                          ? 'Activate 7-Day Free Trial (₹0)'
-                          : selectedPlan.includes('PREMIUM')
-                            ? `Proceed to Pay — ${premiumPlanLabel}`
-                            : 'Request Enterprise Proposal'}
-                      </span>
+                      <span>{`Submit Form — ${selectedPlan}`}</span>
                     </>
                   )}
                 </button>
@@ -599,9 +617,9 @@ export default function PricingPageClient() {
 
       {/* Footer */}
       <footer className="border-t border-white/[0.08] bg-[#070913] py-8 text-center text-xs text-zinc-500">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 sm:pr-20">
           <span>© 2027 Adsetspro Flow Inc. All rights reserved.</span>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
             <Link href="/" className="hover:text-zinc-300 transition-colors">
               Home
             </Link>
@@ -614,9 +632,60 @@ export default function PricingPageClient() {
             <Link href="/terms" className="hover:text-zinc-300 transition-colors">
               Terms of Service
             </Link>
+            <SocialMediaLinks size="sm" />
           </div>
         </div>
       </footer>
+
+      <style jsx global>{`
+        .pr-offer-box {
+          animation: prOfferGlow 3.2s ease-in-out infinite alternate;
+        }
+        .pr-offer-shine {
+          animation: prOfferSweep 3.4s ease-in-out infinite;
+        }
+        .pr-gift-icon {
+          animation: prGiftPulse 2.4s ease-in-out infinite;
+        }
+        @keyframes prOfferGlow {
+          0% {
+            border-color: rgba(244, 114, 182, 0.4);
+            box-shadow: 0 0 18px -4px rgba(236, 72, 153, 0.35);
+          }
+          100% {
+            border-color: rgba(34, 211, 238, 0.6);
+            box-shadow: 0 0 28px -2px rgba(236, 72, 153, 0.55), 0 0 16px -4px rgba(34, 211, 238, 0.35);
+          }
+        }
+        @keyframes prOfferSweep {
+          0% {
+            transform: translateX(-160%) skewX(-12deg);
+            opacity: 0;
+          }
+          25%, 70% {
+            opacity: 1;
+          }
+          100% {
+            transform: translateX(320%) skewX(-12deg);
+            opacity: 0;
+          }
+        }
+        @keyframes prGiftPulse {
+          0%, 100% {
+            transform: scale(1) rotate(0deg);
+          }
+          50% {
+            transform: scale(1.08) rotate(-4deg);
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .pr-offer-box,
+          .pr-offer-shine,
+          .pr-gift-icon {
+            animation: none;
+          }
+        }
+      `}</style>
     </div>
   );
 }

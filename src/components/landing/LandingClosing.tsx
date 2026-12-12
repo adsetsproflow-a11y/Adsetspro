@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Calendar, Plus, Sparkles, Zap, MessageCircleQuestion, ArrowUpRight } from 'lucide-react';
 import SectionAmbience from './SectionAmbience';
+import SocialMediaLinks from '@/components/common/SocialMediaLinks';
 
 // =============================================================================
 // LANDING CLOSING: FAQ + final CTA + footer (premium, same content)
@@ -269,13 +270,16 @@ export default function LandingClosing({ faqs, onBookDemo }: LandingClosingProps
               <p className="max-w-sm text-sm leading-relaxed text-slate-600 dark:text-white/60">
                 The all-in-one project management tool built for modern startups and growing teams. Bring tasks, AI assistance, team chat, and smart progress analytics together in one cohesive workspace.
               </p>
-              <Link
-                href="/register"
-                className="group inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-all hover:bg-slate-800 dark:bg-white/[0.06] dark:ring-1 dark:ring-white/10 dark:hover:bg-white/[0.1]"
-              >
-                Sign Up Now
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </Link>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href="/register"
+                  className="group inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-all hover:bg-slate-800 dark:bg-white/[0.06] dark:ring-1 dark:ring-white/10 dark:hover:bg-white/[0.1]"
+                >
+                  Sign Up Now
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </Link>
+                <SocialMediaLinks />
+              </div>
             </div>
 
             {/* Link columns */}

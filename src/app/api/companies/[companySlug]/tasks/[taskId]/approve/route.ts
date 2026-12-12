@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { adminClient } from '@/lib/supabase/admin';
 import { createClient } from '@/lib/supabase/server';
+import { getVerifiedSessionFromCookieStore } from '@/lib/auth/sessionCookie';
 
 export async function POST(
   request: Request,
@@ -23,15 +24,8 @@ export async function POST(
 
     if (!user) {
       const cookieStore = await cookies();
-      const sessionCookie = cookieStore.get('saaa_session')?.value;
-      if (sessionCookie) {
-        try {
-          const raw = sessionCookie.includes('%') ? decodeURIComponent(sessionCookie) : sessionCookie;
-          const decoded = Buffer.from(raw, 'base64').toString('utf8');
-          const parsed = JSON.parse(decoded);
-          if (parsed?.id) user = parsed;
-        } catch {}
-      }
+      const parsed = await getVerifiedSessionFromCookieStore(cookieStore);
+      if (parsed?.id) user = parsed;
     }
 
     if (!user) {

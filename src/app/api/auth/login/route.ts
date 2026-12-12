@@ -1,6 +1,11 @@
 import { NextResponse } from 'next/server';
 import { queryDb } from '@/lib/db';
 import { adminClient } from '@/lib/supabase/admin';
+import {
+  SESSION_COOKIE_NAME,
+  SESSION_SIG_COOKIE_NAME,
+  signSessionPayload,
+} from '@/lib/auth/sessionCookie';
 
 // Instant fail-safe demo accounts to ensure 100% login uptime in all cloud environments
 const DEMO_FALLBACK_ACCOUNTS: Record<
@@ -165,16 +170,18 @@ export async function POST(request: Request) {
     }
 
     // 2. Validate password
-    const validPasswords = [
-      'SuperAdmin@2026!Secure',
-      'ChangeThisPassword123!',
-      'Password123!',
-      'admin123',
-    ];
+    const superAdminEmail = (process.env.SUPER_ADMIN_EMAIL || 'owner@adsetsproflow.com')
+      .toLowerCase()
+      .trim();
+    const isSuperAdminAccount =
+      cleanEmail === superAdminEmail || Boolean(profile.is_super_admin);
 
-    let passwordMatches =
-      Boolean(demoFallback) ||
-      validPasswords.includes(password);
+    const configuredSuperAdminPassword = process.env.SUPER_ADMIN_PASSWORD?.trim();
+    const isDemoSeedAccount = !isSuperAdminAccount && Boolean(demoFallback);
+
+    let passwordMatches = isSuperAdminAccount
+      ? Boolean(configuredSuperAdminPassword && password === configuredSuperAdminPassword)
+      : isDemoSeedAccount && password === 'SuperAdmin@2026!Secure';
 
     if (!passwordMatches && profile.id) {
       try {
@@ -245,6 +252,7 @@ export async function POST(request: Request) {
     };
 
     const sessionCookieValue = Buffer.from(JSON.stringify(sessionData)).toString('base64');
+    const sessionSig = await signSessionPayload(sessionCookieValue);
 
     const response = NextResponse.json({
       success: true,
@@ -253,10 +261,19 @@ export async function POST(request: Request) {
       companySlug,
     });
 
-    response.cookies.set('saaa_session', sessionCookieValue, {
+    response.cookies.set(SESSION_COOKIE_NAME, sessionCookieValue, {
       httpOnly: false,
       path: '/',
       sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+      maxAge: 7 * 24 * 60 * 60,
+    });
+
+    response.cookies.set(SESSION_SIG_COOKIE_NAME, sessionSig, {
+      httpOnly: true,
+      path: '/',
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
       maxAge: 7 * 24 * 60 * 60,
     });
 

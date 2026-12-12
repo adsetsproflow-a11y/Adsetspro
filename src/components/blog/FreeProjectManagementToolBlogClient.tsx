@@ -23,6 +23,7 @@ import {
   FolderGit2,
 } from 'lucide-react';
 import PublicSubpageHeader from '@/components/common/PublicSubpageHeader';
+import SocialMediaLinks from '@/components/common/SocialMediaLinks';
 
 export default function FreeProjectManagementToolBlogClient() {
   return (
@@ -455,7 +456,10 @@ export default function FreeProjectManagementToolBlogClient() {
 
       {/* Footer */}
       <footer className="border-t border-white/[0.08] py-8 text-center text-xs text-zinc-500">
-        <p>&copy; 2027 Adsetspro Flow. All rights reserved.</p>
+        <div className="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 sm:pr-20">
+          <p>&copy; 2027 Adsetspro Flow. All rights reserved.</p>
+          <SocialMediaLinks size="sm" />
+        </div>
       </footer>
     </div>
   );

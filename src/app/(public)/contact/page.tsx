@@ -18,6 +18,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import PublicSubpageHeader from '@/components/common/PublicSubpageHeader';
+import SocialMediaLinks from '@/components/common/SocialMediaLinks';
 
 export default function ContactPage() {
   const [fullName, setFullName] = useState('');
@@ -168,6 +169,14 @@ export default function ContactPage() {
                   <p className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">Guaranteed Response</p>
                   <p className="text-xs text-zinc-300 font-medium">Every enquiry is personally reviewed and answered by our dedicated product and technical team.</p>
                 </div>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-zinc-900/50 border border-zinc-800/80 flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">Follow Us</p>
+                  <p className="text-xs text-zinc-300 font-medium mt-0.5">Connect on Facebook &amp; Instagram</p>
+                </div>
+                <SocialMediaLinks />
               </div>
             </div>
           </div>

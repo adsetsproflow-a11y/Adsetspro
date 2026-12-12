@@ -16,9 +16,16 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | Adsetspro Platform',
+  title: 'Terms of Services | Adsetspro Flow',
   description:
-    'Review the Master Service Agreement and Enterprise Terms of Service governing the use of Adsetspro Platform multi-tenant task and project orchestration software.',
+    'Review the Master Service Agreement and Enterprise Terms of Services governing the use of Adsetspro Flow multi-tenant task and project orchestration software.',
+  icons: {
+    icon: [
+      { url: '/favicon-192x192.png', type: 'image/png', sizes: '192x192' },
+      { url: '/favicon-48x48.png', type: 'image/png', sizes: '48x48' },
+      { url: '/favicon.ico', sizes: 'any' },
+    ],
+  },
 };
 
 export default function TermsOfServicePage() {
@@ -59,7 +66,7 @@ export default function TermsOfServicePage() {
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-            Adsetspro Platform Terms of Service
+            Adsetspro Flow Terms of Services
           </h1>
 
           <p className="text-sm sm:text-base text-slate-600 dark:text-zinc-400 max-w-3xl leading-relaxed">

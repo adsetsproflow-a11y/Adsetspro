@@ -8,6 +8,7 @@ import { adminClient } from '@/lib/supabase/admin';
 import { UserRole } from '@/types/app.types';
 import { getDbPool, queryDb } from '@/lib/db';
 import WorkspaceShell from './WorkspaceShell';
+import { getVerifiedSessionFromCookieStore } from '@/lib/auth/sessionCookie';
 
 function ForbiddenScreen({
   title,
@@ -180,16 +181,9 @@ export default async function WorkspaceLayout({
 
     if (!membership) {
       const cookieStore = await cookies();
-      const saaaSession = cookieStore.get('saaa_session')?.value;
-      if (saaaSession) {
-        try {
-          const raw = saaaSession.includes('%') ? decodeURIComponent(saaaSession) : saaaSession;
-          const decoded = Buffer.from(raw, 'base64').toString('utf8');
-          const parsed = JSON.parse(decoded);
-          if (parsed?.role && (parsed.companySlug === companySlug || !companySlug)) {
-            membership = { role: parsed.role, status: 'active' };
-          }
-        } catch {}
+      const parsed = await getVerifiedSessionFromCookieStore(cookieStore);
+      if (parsed?.role && (parsed.companySlug === companySlug || !companySlug)) {
+        membership = { role: parsed.role, status: 'active' };
       }
     }
 

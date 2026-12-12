@@ -75,7 +75,7 @@ import PlanSmarterShowcase from '@/components/landing/PlanSmarterShowcase';
 import ScrollReveal from '@/components/landing/ScrollReveal';
 import CountUp from '@/components/landing/CountUp';
 import SectionAmbience from '@/components/landing/SectionAmbience';
-import { ChristmasTreeIcon } from '@/components/common/PublicBrandLogo';
+import { FestiveHoverIcons, useFestiveLogoCycle } from '@/components/common/PublicBrandLogo';
 
 
 
@@ -134,6 +134,7 @@ export default function HomePageClient() {
 
   const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const festiveLogo = useFestiveLogoCycle();
 
 
 
@@ -366,14 +367,14 @@ export default function HomePageClient() {
         {/* Subtle static festive micro-sparkles on left and right */}
         <span
           aria-hidden="true"
-          className="hidden sm:inline-flex items-center gap-1.5 absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 text-xs text-cyan-300/80 select-none pointer-events-none"
+          className="hidden sm:inline-flex items-center gap-2.5 absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 text-base lg:text-lg leading-none text-cyan-300/90 select-none pointer-events-none"
         >
           <span>❄️</span>
           <span>🎄</span>
         </span>
         <span
           aria-hidden="true"
-          className="hidden sm:inline-flex items-center gap-1.5 absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 text-xs text-cyan-300/80 select-none pointer-events-none"
+          className="hidden sm:inline-flex items-center gap-2.5 absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 text-base lg:text-lg leading-none text-cyan-300/90 select-none pointer-events-none"
         >
           <span>🎄</span>
           <span>❄️</span>
@@ -406,9 +407,9 @@ export default function HomePageClient() {
           {/* Logo & Brand Name */}
 
           <div className="xl:flex-1 flex items-center shrink-0">
-            <Link href="/" className="flex items-center gap-1.5 min-[380px]:gap-2 sm:gap-3 group">
+            <Link href="/" className="flex items-center gap-1.5 min-[380px]:gap-2 sm:gap-3 group" {...festiveLogo.hoverProps}>
 
-              <div className="relative w-7 h-7 min-[380px]:w-9 min-[380px]:h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl overflow-hidden flex items-center justify-center ring-1 ring-white/10 group-hover:ring-amber-400/50 bg-white/[0.04] shadow-[0_0_20px_-4px_rgba(34,211,238,0.5)] group-hover:shadow-[0_0_24px_-4px_rgba(251,191,36,0.55)] group-hover:scale-105 transition-all duration-300 shrink-0">
+              <div className={`relative w-7 h-7 min-[380px]:w-9 min-[380px]:h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl overflow-hidden flex items-center justify-center ring-1 ring-white/10 ${festiveLogo.accentClass} bg-white/[0.04] shadow-[0_0_20px_-4px_rgba(34,211,238,0.5)] group-hover:scale-105 transition-all duration-300 shrink-0`}>
 
                 <img
 
@@ -416,17 +417,18 @@ export default function HomePageClient() {
 
                   alt="Adsetspro Flow Logo"
 
-                  className="w-full h-full object-contain scale-[1.65] transition-all duration-300 opacity-100 group-hover:opacity-0 group-hover:scale-125 group-hover:rotate-12"
+                  className={`w-full h-full object-contain scale-[1.65] transition-all duration-300 ${
+                    festiveLogo.isHovered ? 'opacity-0 scale-125 rotate-12' : 'opacity-100'
+                  }`}
 
                 />
 
-                {/* Festive Christmas Tree Icon shown on mouse hover, returns to original logo on mouse leave */}
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 flex items-center justify-center transition-all duration-300 opacity-0 scale-50 -rotate-12 group-hover:opacity-100 group-hover:scale-100 group-hover:rotate-0 pointer-events-none"
-                >
-                  <ChristmasTreeIcon className="w-5 h-5 min-[380px]:w-6 min-[380px]:h-6 sm:w-8 sm:h-8" />
-                </span>
+                {/* 3-icon Festive Hover Cycle: Christmas Tree -> Brown Gingerbread -> Red Santa Cap */}
+                <FestiveHoverIcons
+                  isHovered={festiveLogo.isHovered}
+                  activeIndex={festiveLogo.activeIndex}
+                  iconClassName="w-5 h-5 min-[380px]:w-6 min-[380px]:h-6 sm:w-8 sm:h-8"
+                />
 
               </div>
 
@@ -447,15 +449,15 @@ export default function HomePageClient() {
 
           {/* Center Navigation Links (Expanded & Centered) */}
 
-          <nav className="hp-nav hidden md:flex items-center justify-center gap-2 lg:gap-4 rounded-full px-3 py-1.5 text-[13px] font-medium text-white shrink-0">
+          <nav className="hp-nav hidden md:flex items-center justify-center gap-2 lg:gap-5 rounded-full px-3.5 lg:px-5 py-2 text-sm lg:text-[15px] font-semibold text-white shrink-0">
 
-            <Link href="/pricing" className="px-6 lg:px-8 py-1.5 rounded-full text-center hover:text-white hover:bg-white/[0.06] transition-all duration-200 whitespace-nowrap">
+            <Link href="/pricing" className="px-6 lg:px-8 xl:px-9 py-1.5 lg:py-2 rounded-full text-center hover:text-white hover:bg-white/[0.06] transition-all duration-200 whitespace-nowrap">
               Pricing
             </Link>
-            <Link href="/blog" className="px-6 lg:px-8 py-1.5 rounded-full text-center hover:text-white hover:bg-white/[0.06] transition-all duration-200 whitespace-nowrap">
+            <Link href="/blog" className="px-6 lg:px-8 xl:px-9 py-1.5 lg:py-2 rounded-full text-center hover:text-white hover:bg-white/[0.06] transition-all duration-200 whitespace-nowrap">
               Blog
             </Link>
-            <Link href="/contact" className="px-6 lg:px-8 py-1.5 rounded-full text-center hover:text-white hover:bg-white/[0.06] transition-all duration-200 whitespace-nowrap">
+            <Link href="/contact" className="px-6 lg:px-8 xl:px-9 py-1.5 lg:py-2 rounded-full text-center hover:text-white hover:bg-white/[0.06] transition-all duration-200 whitespace-nowrap">
               Contact
             </Link>
 
